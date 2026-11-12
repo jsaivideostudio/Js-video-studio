@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JS AI Video Studio</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:Arial,sans-serif;
+  background:#080b14;
+  color:white;
+  padding:20px;
+}
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 0;
+}
+.logo{font-size:23px;font-weight:bold;color:#8b7cff}
+.tag{color:#aaa;font-size:13px}
+.hero{text-align:center;padding:65px 5px 35px}
+.hero h1{font-size:34px;margin-bottom:15px}
+.hero h1 span{color:#8b7cff}
+.hero p{color:#aaa;line-height:1.6}
+.panel{
+  max-width:600px;margin:25px auto;
+  padding:22px;background:#151a29;
+  border:1px solid #30364a;border-radius:18px;
+}
+label{display:block;margin:18px 0 10px;font-weight:bold}
+textarea,select{
+  width:100%;padding:14px;
+  background:#0b1020;color:white;
+  border:1px solid #424963;border-radius:10px;
+  font-size:15px;
+}
+textarea{height:110px;resize:vertical}
+button{
+  width:100%;padding:15px;border:0;
+  border-radius:10px;background:#7865ff;
+  color:white;font-size:16px;font-weight:bold;
+  margin-top:20px;
+}
+button:active{opacity:.8}
+.upload{
+  display:block;padding:25px;text-align:center;
+  border:2px dashed #6257a8;border-radius:12px;
+  color:#bbb;
+}
+input[type=file]{width:100%;margin-top:12px}
+#result{
+  display:none;margin-top:20px;
+  padding:15px;background:#0b1020;
+  border-radius:10px;line-height:1.6;
+}
+footer{text-align:center;color:#777;padding:30px 0}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">✦ JS AI Studio</div>
+  <div class="tag">AI VIDEO CREATOR</div>
+</header>
+
+<section class="hero">
+  <h1>Create Videos With <span>AI</span></h1>
+  <p>Turn your creative ideas into amazing videos.<br>
+  Your AI video creation studio.</p>
+</section>
+
+<main class="panel">
+  <h2>🎬 Create Your Video</h2>
+
+  <label>Describe Your Video</label>
+  <textarea id="prompt" placeholder="Describe the video you want to create..."></textarea>
+
+  <label>Video Style</label>
+  <select id="style">
+    <option>Cinematic</option>
+    <option>Realistic</option>
+    <option>Anime</option>
+    <option>3D Animation</option>
+    <option>Fantasy</option>
+  </select>
+
+  <label>Video Duration</label>
+  <select id="duration">
+    <option>5 Seconds</option>
+    <option>10 Seconds</option>
+    <option>15 Seconds</option>
+  </select>
+
+  <label>Upload Image (Optional)</label>
+  <div class="upload">
+    📸 Choose an image
+    <input type="file" id="image" accept="image/*">
+  </div>
+
+  <button onclick="createVideo()">Generate Video ✨</button>
+
+  <div id="result"></div>
+</main>
+
+<footer>
+  © 2026 JS AI Video Studio
+  <br><br>
+  Made with ❤️
+</footer>
+
+<script>
+function createVideo(){
+  const prompt=document.getElementById("prompt").value.trim();
+  const result=document.getElementById("result");
+
+  if(!prompt){
+    alert("Please describe your video first!");
+    return;
+  }
+
+  result.style.display="block";
+  result.innerHTML=
+  "✅ Your prompt is ready!<br><br>"+
+  "Video idea: "+prompt+
+  "<br><br>Style: "+document.getElementById("style").value+
+  "<br>Duration: "+document.getElementById("duration").value+
+  "<br><br>AI video generation API will be connected in the next development step.";
+}
+</script>
+
+</body>
+</html>
