@@ -4,178 +4,413 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JS AI Video Studio</title>
+<title>JS AI Video Studio by Johnson</title>
+
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{
-font-family:Arial,sans-serif;
-background:#080b14;color:white;
-padding:18px;min-height:100vh
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
-header{
-display:flex;justify-content:space-between;
-align-items:center;padding:12px 0;
-border-bottom:1px solid #282d40
+
+body {
+  font-family: Arial, sans-serif;
+  background: #080b14;
+  color: white;
+  padding: 18px;
+  min-height: 100vh;
 }
-.logo{font-size:21px;font-weight:bold;color:#a18cff}
-.tag{font-size:10px;color:#aaa}
-.hero{text-align:center;padding:48px 5px 28px}
-.hero h1{font-size:32px;margin-bottom:14px}
-.hero h1 span{color:#9b83ff}
-.hero p{color:#a9aec1;line-height:1.7}
-.panel{
-max-width:600px;margin:20px auto;
-padding:22px;background:#151a29;
-border:1px solid #30364a;border-radius:18px
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid #282d40;
+  gap: 10px;
 }
-.tabs{display:flex;gap:10px;margin:20px 0}
-.tabs button{
-flex:1;margin:0;padding:12px 5px;
-background:#242b40;border:1px solid #414966
+
+.logo {
+  font-size: 20px;
+  font-weight: bold;
+  color: #a18cff;
 }
-.tabs button.active{background:#7057e9}
-label{display:block;margin:19px 0 10px;font-weight:bold}
-textarea,select{
-width:100%;padding:14px;background:#0b1020;
-color:white;border:1px solid #424963;
-border-radius:10px;font-size:15px
+
+.tag {
+  font-size: 10px;
+  color: #aaa;
 }
-textarea{height:115px;resize:vertical}
-.upload{
-display:block;padding:20px;text-align:center;
-border:2px dashed #7564cb;border-radius:12px;
-color:#bbb
+
+.hero {
+  text-align: center;
+  padding: 42px 5px 25px;
 }
-input[type=file]{width:100%;margin-top:14px}
-#preview{
-display:none;width:100%;max-height:230px;
-object-fit:contain;margin-top:15px;border-radius:10px
+
+.hero h1 {
+  font-size: 30px;
+  margin-bottom: 14px;
 }
-button{
-width:100%;padding:15px;border:0;
-border-radius:10px;background:#8065ff;
-color:white;font-size:16px;font-weight:bold;
-margin-top:20px
+
+.hero h1 span {
+  color: #9b83ff;
 }
-button:active{opacity:.8}
-#result{
-display:none;margin-top:20px;padding:16px;
-background:#0b1020;border-radius:10px;
-line-height:1.7;overflow-wrap:anywhere
+
+.hero p {
+  color: #a9aec1;
+  line-height: 1.7;
 }
-.note{font-size:12px;color:#999;margin-top:14px;line-height:1.6}
-footer{text-align:center;color:#777;padding:30px 0;font-size:13px}
+
+.panel {
+  max-width: 600px;
+  margin: 20px auto;
+  padding: 22px;
+  background: #151a29;
+  border: 1px solid #30364a;
+  border-radius: 18px;
+}
+
+.tabs {
+  display: flex;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.tabs button {
+  flex: 1;
+  margin: 0;
+  padding: 12px 5px;
+  background: #242b40;
+  border: 1px solid #414966;
+}
+
+.tabs button.active {
+  background: #7057e9;
+}
+
+label {
+  display: block;
+  margin: 19px 0 10px;
+  font-weight: bold;
+}
+
+textarea, select {
+  width: 100%;
+  padding: 14px;
+  background: #0b1020;
+  color: white;
+  border: 1px solid #424963;
+  border-radius: 10px;
+  font-size: 15px;
+}
+
+textarea {
+  height: 115px;
+  resize: vertical;
+}
+
+.upload {
+  display: block;
+  padding: 20px;
+  text-align: center;
+  border: 2px dashed #7564cb;
+  border-radius: 12px;
+  color: #bbb;
+}
+
+input[type=file] {
+  width: 100%;
+  margin-top: 14px;
+}
+
+#preview {
+  display: none;
+  width: 100%;
+  max-height: 230px;
+  object-fit: contain;
+  margin-top: 15px;
+  border-radius: 10px;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  border: 0;
+  border-radius: 10px;
+  background: #8065ff;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  margin-top: 20px;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.6;
+}
+
+#result {
+  display: none;
+  margin-top: 20px;
+  padding: 16px;
+  background: #0b1020;
+  border-radius: 10px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.note {
+  font-size: 12px;
+  color: #999;
+  margin-top: 14px;
+  line-height: 1.6;
+}
+
+.status {
+  text-align: center;
+  font-size: 12px;
+  color: #bbb;
+  margin-top: 12px;
+}
+
+footer {
+  text-align: center;
+  color: #777;
+  padding: 30px 0;
+  font-size: 13px;
+}
+
+@media(max-width: 380px) {
+  .hero h1 { font-size: 25px; }
+  .panel { padding: 16px; }
+  .logo { font-size: 17px; }
+}
 </style>
 </head>
+
 <body>
 
 <header>
-<div class="logo">✦ JS AI Studio</div>
-<div class="tag">AI VIDEO CREATOR</div>
+  <div class="logo">✦ JS AI Studio</div>
+  <div class="tag">BY JOHNSON</div>
 </header>
 
 <section class="hero">
-<h1>Create Videos With <span>AI</span></h1>
-<p>Turn your creative ideas into amazing videos.<br>
-Your personal AI video creation studio.</p>
+  <h1>Create Videos With <span>AI</span></h1>
+  <p>
+    Turn your creative ideas into amazing videos.<br>
+    Your personal AI video creation studio.
+  </p>
 </section>
 
 <main class="panel">
-<h2>🎬 Create Your Video</h2>
 
-<div class="tabs">
-<button id="textTab" class="active" onclick="setMode('text')">Text to Video</button>
-<button id="imageTab" onclick="setMode('image')">Image to Video</button>
-</div>
+  <h2>🎬 Create Your Video</h2>
 
-<label>Describe Your Video</label>
-<textarea id="prompt" placeholder="Describe the video you want to create..."></textarea>
+  <div class="tabs">
+    <button id="textTab" class="active"
+      onclick="setMode('text')">
+      Text to Video
+    </button>
 
-<div id="imageArea" style="display:none">
-<label>Upload Your Image</label>
-<div class="upload">
-📸 Choose an image
-<input type="file" id="image" accept="image/*" onchange="previewImage(event)">
-<img id="preview" alt="Image preview">
-</div>
-</div>
+    <button id="imageTab"
+      onclick="setMode('image')">
+      Image to Video
+    </button>
+  </div>
 
-<label>Video Style</label>
-<select id="style">
-<option>Cinematic</option>
-<option>Realistic</option>
-<option>Anime</option>
-<option>3D Animation</option>
-<option>Fantasy</option>
-<option>Cartoon</option>
-</select>
+  <label>Describe Your Video</label>
 
-<label>Video Duration</label>
-<select id="duration">
-<option>5 Seconds</option>
-<option>10 Seconds</option>
-<option>15 Seconds</option>
-</select>
+  <textarea id="prompt"
+    maxlength="2000"
+    placeholder="Describe the video you want to create..."></textarea>
 
-<button onclick="createVideo()">Generate Video ✨</button>
+  <div id="imageArea" style="display:none">
 
-<div id="result"></div>
-<p class="note">Note: This is the studio interface. Actual AI video generation requires connecting a video generation service.</p>
+    <label>Upload Your Image</label>
+
+    <div class="upload">
+      📸 Choose an image
+
+      <input type="file" id="image" accept="image/*"
+        onchange="previewImage(event)">
+
+      <img id="preview" alt="Image preview">
+    </div>
+
+  </div>
+
+  <label>Video Style</label>
+
+  <select id="style">
+    <option>Cinematic</option>
+    <option>Realistic</option>
+    <option>Anime</option>
+    <option>3D Animation</option>
+    <option>Fantasy</option>
+    <option>Cartoon</option>
+  </select>
+
+  <label>Video Duration</label>
+
+  <select id="duration">
+    <option>5 Seconds</option>
+    <option>10 Seconds</option>
+    <option>15 Seconds</option>
+  </select>
+
+  <button id="generateBtn" onclick="createVideo()">
+    Generate Video ✨
+  </button>
+
+  <div id="result"></div>
+
+  <div class="status" id="connectionStatus">
+    Checking connection...
+  </div>
+
+  <p class="note">
+    Your prompts are sent to our secure backend.
+    Never share passwords or private information.
+    Actual AI video generation is being integrated.
+  </p>
+
 </main>
 
 <footer>
-© 2026 JS AI Video Studio
-<br><br>Made with ❤️ by Johnson
+  © 2026 JS AI Video Studio
+  <br><br>
+  Made with ❤️ by Johnson
 </footer>
 
 <script>
-let mode="text";
+const API_URL =
+  "https://js-ai-video-studio-api.tiktoktest705.workers.dev";
 
-function setMode(value){
-mode=value;
-document.getElementById("textTab").classList.toggle("active",value==="text");
-document.getElementById("imageTab").classList.toggle("active",value==="image");
-document.getElementById("imageArea").style.display=value==="image"?"block":"none";
-}
+let mode = "text";
 
-function previewImage(event){
-const file=event.target.files[0];
-if(!file)return;
-if(!file.type.startsWith("image/")){
-alert("Please select an image.");
-return;
-}
-const preview=document.getElementById("preview");
-preview.src=URL.createObjectURL(file);
-preview.style.display="block";
+function setMode(value) {
+  mode = value;
+
+  document.getElementById("textTab")
+    .classList.toggle("active", value === "text");
+
+  document.getElementById("imageTab")
+    .classList.toggle("active", value === "image");
+
+  document.getElementById("imageArea").style.display =
+    value === "image" ? "block" : "none";
 }
 
-function createVideo(){
-const prompt=document.getElementById("prompt").value.trim();
-const result=document.getElementById("result");
-if(!prompt){
-alert("Please describe your video first!");
-return;
-}
-if(mode==="image" && !document.getElementById("image").files.length){
-alert("Please upload an image first!");
-return;
-}
-result.style.display="block";
-result.innerHTML=
-"<b>✅ Your video idea is ready!</b><br><br>"+
-"<b>Prompt:</b> "+escapeText(prompt)+"<br>"+
-"<b>Mode:</b> "+mode+"<br>"+
-"<b>Style:</b> "+document.getElementById("style").value+"<br>"+
-"<b>Duration:</b> "+document.getElementById("duration").value+
-"<br><br>AI generation service will be connected in the next step.";
+function previewImage(event) {
+  const file = event.target.files[0];
+
+  if (!file) return;
+
+  if (!file.type.startsWith("image/")) {
+    alert("Please select a valid image.");
+    event.target.value = "";
+    return;
+  }
+
+  if (file.size > 5 * 1024 * 1024) {
+    alert("Please select an image smaller than 5 MB.");
+    event.target.value = "";
+    return;
+  }
+
+  const preview = document.getElementById("preview");
+
+  if (preview.dataset.oldUrl) {
+    URL.revokeObjectURL(preview.dataset.oldUrl);
+  }
+
+  const imageUrl = URL.createObjectURL(file);
+
+  preview.src = imageUrl;
+  preview.dataset.oldUrl = imageUrl;
+  preview.style.display = "block";
 }
 
-function escapeText(value){
-const div=document.createElement("div");
-div.textContent=value;
-return div.innerHTML;
+async function checkConnection() {
+  const status = document.getElementById("connectionStatus");
+
+  try {
+    const response = await fetch(API_URL + "/api/status");
+    const data = await response.json();
+
+    if (data.success && data.aiConnected) {
+      status.textContent = "Backend connected ✓";
+    } else {
+      status.textContent = "Backend connected, AI setup pending";
+    }
+
+  } catch (error) {
+    status.textContent = "Connection check failed";
+  }
 }
+
+async function createVideo() {
+  const prompt =
+    document.getElementById("prompt").value.trim();
+
+  const result = document.getElementById("result");
+  const button = document.getElementById("generateBtn");
+
+  if (!prompt) {
+    alert("Please describe your video first!");
+    return;
+  }
+
+  if (mode === "image" &&
+      !document.getElementById("image").files.length) {
+    alert("Please upload an image first!");
+    return;
+  }
+
+  result.style.display = "block";
+  result.textContent = "Connecting to AI backend...";
+
+  button.disabled = true;
+  button.textContent = "Please wait...";
+
+  try {
+    const response = await fetch(API_URL + "/api/generate", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        prompt: prompt,
+        mode: mode,
+        style: document.getElementById("style").value,
+        duration: document.getElementById("duration").value
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      result.textContent =
+        "Backend response: " +
+        (data.error || data.message ||
+        "AI video generation is not ready yet.");
+      return;
+    }
+
+    result.textContent =
+      data.message || "Request received by backend.";
+
+  } catch (error) {
+    result.textContent =
+      "Connection error. Please try again later.";
+  } finally {
+    button.disabled = false;
+    button.textContent = "Generate Video ✨";
+  }
+}
+
+checkConnection();
 </script>
 
 </body>
