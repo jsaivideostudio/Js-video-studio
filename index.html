@@ -7,189 +7,306 @@
 <title>JS AI Video Studio by Johnson</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#080b14;color:#f5f5ff;font-family:Arial,sans-serif}
-header{padding:18px;text-align:center;border-bottom:1px solid #24283b}
-.logo{font-size:24px;font-weight:bold;color:#a99aff}
-header p{color:#aaa;font-size:13px}
-main{max-width:760px;margin:auto;padding:20px}
-.panel{background:#121728;border:1px solid #292f46;border-radius:18px;padding:20px;margin:18px 0}
-h2{margin-top:0}
-label{display:block;margin:15px 0 8px;font-weight:bold}
-textarea,select,input{width:100%;padding:13px;border-radius:10px;border:1px solid #333b55;background:#0b1020;color:white;font-size:15px}
-textarea{min-height:120px;resize:vertical}
-button{width:100%;border:0;border-radius:12px;padding:15px;background:linear-gradient(90deg,#7864ff,#a34dff);color:white;font-size:16px;font-weight:bold;cursor:pointer;margin-top:20px}
-button:disabled{opacity:.5}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.status{padding:13px;background:#0b1020;border-radius:10px;color:#bdb8ff;margin-top:14px;overflow-wrap:anywhere}
-video{width:100%;margin-top:16px;border-radius:12px;background:#000}
-small{color:#aaa}
-footer{text-align:center;color:#888;padding:25px;font-size:13px}
-#imageBox{display:none}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#080b14;
+  color:#fff;
+}
+header{
+  padding:20px 15px;
+  text-align:center;
+  background:#101426;
+  border-bottom:1px solid #292d48;
+}
+.logo{font-size:25px;font-weight:bold;color:#a99aff}
+header p{color:#aaa;font-size:13px;margin:8px 0 0}
+main{max-width:760px;margin:25px auto;padding:15px}
+.panel{
+  background:#12182a;
+  border:1px solid #292f4d;
+  border-radius:17px;
+  padding:20px;
+  margin-bottom:18px;
+}
+h2{font-size:20px;margin:0 0 16px}
+label{display:block;margin:15px 0 8px;color:#ddd;font-size:14px}
+textarea,select{
+  width:100%;
+  padding:14px;
+  border-radius:10px;
+  border:1px solid #343b5c;
+  background:#090e1c;
+  color:white;
+  font-size:15px;
+}
+textarea{min-height:130px;resize:vertical}
+button{
+  width:100%;
+  border:0;
+  border-radius:11px;
+  padding:15px;
+  margin-top:15px;
+  background:#8b7cff;
+  color:white;
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
+}
+button:disabled{opacity:.55;cursor:wait}
+#status{
+  margin-top:15px;
+  padding:12px;
+  border-radius:9px;
+  background:#090e1c;
+  color:#c9c1ff;
+  overflow-wrap:anywhere;
+  font-size:14px;
+  white-space:pre-wrap;
+}
+video{
+  width:100%;
+  display:block;
+  margin-top:12px;
+  border-radius:12px;
+  background:#000;
+  max-height:500px;
+}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.actions a{
+  flex:1;
+  min-width:130px;
+  text-align:center;
+  text-decoration:none;
+  padding:13px;
+  border-radius:10px;
+  margin-top:12px;
+  background:#292348;
+  color:white;
+  font-weight:bold;
+}
+.small{font-size:12px;color:#999;line-height:1.6}
+footer{text-align:center;color:#777;padding:20px;font-size:12px}
 </style>
 </head>
 <body>
+
 <header>
-<div class="logo">🎬 JS AI Video Studio</div>
-<p>by Johnson • AI Video Creator</p>
+  <div class="logo">JS AI Video Studio</div>
+  <p>by Johnson | Create AI Videos</p>
 </header>
 
 <main>
-<div class="panel">
-<h2>Create Your AI Video ✨</h2>
-<label>Generation Mode</label>
-<select id="mode">
-<option value="text-to-video">Text-to-Video</option>
-<option value="image-to-video">Image-to-Video</option>
-</select>
+  <section class="panel">
+    <h2>Text to Video</h2>
 
-<label>Your Video Prompt</label>
-<textarea id="prompt" placeholder="Describe the video you want to create..."></textarea>
+    <label for="prompt">Apna video prompt likhein</label>
+    <textarea id="prompt" placeholder="Describe the video you want to create..."></textarea>
 
-<div id="imageBox">
-<label>Select an Image</label>
-<input id="image" type="file" accept="image/*">
-<small>Image-to-video is not yet connected to the backend.</small>
-</div>
+    <label for="ratio">Video Size</label>
+    <select id="ratio">
+      <option value="16:9">16:9 - YouTube</option>
+      <option value="9:16">9:16 - TikTok / Reels</option>
+      <option value="1:1">1:1 - Square</option>
+    </select>
 
-<div class="row">
-<div>
-<label>Style</label>
-<select id="style">
-<option value="Realistic">Realistic</option>
-<option value="Cinematic">Cinematic</option>
-<option value="Anime">Anime</option>
-<option value="Cartoon">Cartoon</option>
-<option value="Fantasy">Fantasy</option>
-</select>
-</div>
-<div>
-<label>Duration</label>
-<select id="duration">
-<option value="5">5 seconds</option>
-<option value="10">10 seconds</option>
-</select>
-</div>
-</div>
+    <label for="duration">Video Duration</label>
+    <select id="duration">
+      <option value="5">5 seconds</option>
+      <option value="8">8 seconds</option>
+      <option value="10">10 seconds</option>
+    </select>
 
-<button id="generate">Generate Video ✨</button>
-<div id="status" class="status">Ready. Enter a prompt to begin.</div>
-<div id="result"></div>
-</div>
+    <button id="generateBtn" onclick="generateVideo()">Generate Video</button>
 
-<div class="panel">
-<h3>About</h3>
-<p>Welcome to JS AI Video Studio by Johnson. Create videos from your imagination.</p>
-<small>Free AI services may have usage limits or queues.</small>
-</div>
+    <div id="status">Ready. Enter your prompt to start.</div>
+  </section>
+
+  <section class="panel" id="resultPanel" style="display:none">
+    <h2>Your Generated Video</h2>
+    <video id="videoPlayer" controls playsinline></video>
+    <div class="actions">
+      <a id="downloadBtn" href="#" target="_blank" rel="noopener">Download Video</a>
+      <a id="openBtn" href="#" target="_blank" rel="noopener">Open Video</a>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>About the Studio</h2>
+    <p class="small">
+      Create videos from text prompts using AI. Video generation time
+      depends on the AI service and server availability.
+    </p>
+  </section>
 </main>
 
 <footer>JS AI Video Studio by Johnson</footer>
 
 <script>
-const API="https://js-ai-video-studio-api.tiktoktest705.workers.dev/api/generate";
-const mode=document.getElementById("mode");
-const promptBox=document.getElementById("prompt");
-const styleBox=document.getElementById("style");
-const durationBox=document.getElementById("duration");
-const button=document.getElementById("generate");
-const statusBox=document.getElementById("status");
-const resultBox=document.getElementById("result");
-const imageBox=document.getElementById("imageBox");
+const WORKER_URL =
+  "https://js-ai-video-studio-api.tiktoktest705.workers.dev";
 
-mode.addEventListener("change",()=>{
- imageBox.style.display=mode.value==="image-to-video"?"block":"none";
-});
-
-function findVideo(data){
- if(typeof data==="string"){
-  if(data.startsWith("http")&&(data.includes(".mp4")||data.includes("video")||data.includes("gradio")))return data;
-  try{return findVideo(JSON.parse(data))}catch{return null}
- }
- if(Array.isArray(data)){
-  for(const item of data){const v=findVideo(item);if(v)return v}
- }
- if(data&&typeof data==="object"){
-  for(const key of ["video_url","videoUrl","url","video","output","result"]){
-   if(data[key]){
-    const v=findVideo(data[key]);
-    if(v)return v;
-   }
-  }
- }
- return null;
+function showStatus(message) {
+  document.getElementById("status").textContent = message;
 }
 
-button.addEventListener("click",async()=>{
- const prompt=promptBox.value.trim();
- resultBox.innerHTML="";
- if(!prompt){
-  statusBox.textContent="Please enter a video prompt first.";
-  return;
- }
- if(mode.value==="image-to-video"){
-  statusBox.textContent="Image-to-Video is not yet connected. Please use Text-to-Video.";
-  return;
- }
+function findVideoUrl(data) {
+  if (!data) return null;
 
- button.disabled=true;
- button.textContent="Generating... Please wait";
- statusBox.textContent="Connecting to AI... Video generation may take time.";
-
- try{
-  const response=await fetch(API,{
-   method:"POST",
-   headers:{"Content-Type":"application/json"},
-   body:JSON.stringify({
-    prompt:prompt,
-    mode:mode.value,
-    style:styleBox.value,
-    duration:durationBox.value
-   })
-  });
-
-  const text=await response.text();
-  let data;
-  try{data=JSON.parse(text)}catch{data={message:text}};
-
-  if(!response.ok){
-   throw new Error(data.error||data.message||("Server error "+response.status));
+  if (typeof data === "string") {
+    if (
+      data.startsWith("http://") ||
+      data.startsWith("https://") ||
+      data.startsWith("/api/video")
+    ) return data;
+    return null;
   }
 
-  if(data.success===false){
-   throw new Error(data.error||data.message||"Generation failed.");
+  if (Array.isArray(data)) {
+    for (const item of data) {
+      const found = findVideoUrl(item);
+      if (found) return found;
+    }
+    return null;
   }
 
-  const video=findVideo(data);
-  if(!video){
-   statusBox.textContent="Server response received, but no video link was found.";
-   resultBox.innerHTML="<pre style='white-space:pre-wrap;overflow-wrap:anywhere;color:#ddd'></pre>";
-   resultBox.querySelector("pre").textContent=JSON.stringify(data,null,2);
-   return;
+  if (typeof data === "object") {
+    const possibleKeys = [
+      "videoUrl",
+      "video_url",
+      "url",
+      "video",
+      "path"
+    ];
+
+    for (const key of possibleKeys) {
+      if (data[key]) {
+        const found = findVideoUrl(data[key]);
+        if (found) return found;
+      }
+    }
+
+    for (const key of ["data", "result", "output", "value"]) {
+      if (data[key]) {
+        const found = findVideoUrl(data[key]);
+        if (found) return found;
+      }
+    }
   }
 
-  const player=document.createElement("video");
-  player.src=video;
-  player.controls=true;
-  player.playsInline=true;
-  player.setAttribute("download","");
-  resultBox.appendChild(player);
+  return null;
+}
 
-  const link=document.createElement("a");
-  link.href=video;
-  link.target="_blank";
-  link.rel="noopener";
-  link.textContent="Open or download video";
-  link.style.cssText="display:block;color:#b7aaff;margin-top:14px";
-  resultBox.appendChild(link);
+function makeAbsoluteVideoUrl(url) {
+  if (!url) return null;
 
-  statusBox.textContent="Video link received! Press play below.";
- }catch(error){
-  statusBox.textContent="Error: "+error.message;
- }finally{
-  button.disabled=false;
-  button.textContent="Generate Video ✨";
- }
-});
+  try {
+    return new URL(url, WORKER_URL).href;
+  } catch (error) {
+    return null;
+  }
+}
+
+async function generateVideo() {
+  const prompt = document.getElementById("prompt").value.trim();
+  const ratio = document.getElementById("ratio").value;
+  const duration = Number(document.getElementById("duration").value);
+  const button = document.getElementById("generateBtn");
+  const resultPanel = document.getElementById("resultPanel");
+  const player = document.getElementById("videoPlayer");
+
+  if (!prompt) {
+    showStatus("Please enter a video prompt first.");
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Generating...";
+  resultPanel.style.display = "none";
+  player.pause();
+  player.removeAttribute("src");
+  player.load();
+
+  showStatus("Your AI video is being generated. Please wait...");
+
+  try {
+    const response = await fetch(WORKER_URL + "/api/generate", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        prompt: prompt,
+        seed: 0,
+        randomize: true,
+        in_image: "",
+        in_last_image: "",
+        aspect_ratio: ratio,
+        megapixels: 1,
+        duration: duration,
+        steps: 2,
+        remove_decoder: true
+      })
+    });
+
+    const responseText = await response.text();
+    let data;
+
+    try {
+      data = JSON.parse(responseText);
+    } catch (error) {
+      throw new Error(
+        "Server returned an unreadable response: " +
+        responseText.slice(0, 500)
+      );
+    }
+
+    if (!response.ok || data.success === false) {
+      throw new Error(
+        data.error ||
+        data.message ||
+        data.details ||
+        "Video generation failed. Server status: " + response.status
+      );
+    }
+
+    const foundUrl = findVideoUrl(data);
+
+    if (!foundUrl) {
+      throw new Error(
+        "AI response received, but video link was not found. " +
+        JSON.stringify(data).slice(0, 700)
+      );
+    }
+
+    const videoUrl = makeAbsoluteVideoUrl(foundUrl);
+
+    if (!videoUrl) {
+      throw new Error("Video link could not be opened.");
+    }
+
+    player.src = videoUrl;
+    player.load();
+
+    document.getElementById("downloadBtn").href = videoUrl;
+    document.getElementById("openBtn").href = videoUrl;
+
+    resultPanel.style.display = "block";
+    showStatus("Success! Your video is ready. Press play below.");
+
+    resultPanel.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+
+  } catch (error) {
+    showStatus("Error: " + error.message);
+  } finally {
+    button.disabled = false;
+    button.textContent = "Generate Video";
+  }
+}
 </script>
+
 </body>
 </html>
