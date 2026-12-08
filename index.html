@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>JS AI Video Studio by Johnson</title>
+
 <style>
 *{box-sizing:border-box}
 body{
@@ -54,6 +55,17 @@ button{
   cursor:pointer;
 }
 button:disabled{opacity:.55;cursor:wait}
+#googleBtn{background:#fff;color:#222}
+#logoutBtn{background:#292348}
+#userInfo{
+  margin-top:14px;
+  padding:12px;
+  border-radius:9px;
+  background:#090e1c;
+  color:#c9c1ff;
+  font-size:14px;
+  overflow-wrap:anywhere;
+}
 #status{
   margin-top:15px;
   padding:12px;
@@ -89,6 +101,7 @@ video{
 footer{text-align:center;color:#777;padding:20px;font-size:12px}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -97,11 +110,28 @@ footer{text-align:center;color:#777;padding:20px;font-size:12px}
 </header>
 
 <main>
+
+  <!-- GOOGLE LOGIN -->
+  <section class="panel">
+    <h2>My Account</h2>
+    <p class="small">Sign in with Google to access your account.</p>
+
+    <button id="googleBtn">Sign in with Google</button>
+
+    <div id="userInfo">You are not signed in.</div>
+
+    <button id="logoutBtn" style="display:none">
+      Sign Out
+    </button>
+  </section>
+
+  <!-- TEXT TO VIDEO -->
   <section class="panel">
     <h2>Text to Video</h2>
 
     <label for="prompt">Apna video prompt likhein</label>
-    <textarea id="prompt" placeholder="Describe the video you want to create..."></textarea>
+    <textarea id="prompt"
+      placeholder="Describe the video you want to create..."></textarea>
 
     <label for="ratio">Video Size</label>
     <select id="ratio">
@@ -117,17 +147,27 @@ footer{text-align:center;color:#777;padding:20px;font-size:12px}
       <option value="10">10 seconds</option>
     </select>
 
-    <button id="generateBtn" onclick="generateVideo()">Generate Video</button>
+    <button id="generateBtn" onclick="generateVideo()">
+      Generate Video
+    </button>
 
     <div id="status">Ready. Enter your prompt to start.</div>
   </section>
 
+  <!-- VIDEO RESULT -->
   <section class="panel" id="resultPanel" style="display:none">
     <h2>Your Generated Video</h2>
+
     <video id="videoPlayer" controls playsinline></video>
+
     <div class="actions">
-      <a id="downloadBtn" href="#" target="_blank" rel="noopener">Download Video</a>
-      <a id="openBtn" href="#" target="_blank" rel="noopener">Open Video</a>
+      <a id="downloadBtn" href="#" target="_blank" rel="noopener">
+        Download Video
+      </a>
+
+      <a id="openBtn" href="#" target="_blank" rel="noopener">
+        Open Video
+      </a>
     </div>
   </section>
 
@@ -138,6 +178,7 @@ footer{text-align:center;color:#777;padding:20px;font-size:12px}
       depends on the AI service and server availability.
     </p>
   </section>
+
 </main>
 
 <footer>JS AI Video Studio by Johnson</footer>
@@ -159,6 +200,7 @@ function findVideoUrl(data) {
       data.startsWith("https://") ||
       data.startsWith("/api/video")
     ) return data;
+
     return null;
   }
 
@@ -306,6 +348,77 @@ async function generateVideo() {
     button.textContent = "Generate Video";
   }
 }
+</script>
+
+<!-- FIREBASE GOOGLE AUTHENTICATION -->
+<script type="module">
+import { initializeApp }
+  from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+
+import {
+  getAuth,
+  GoogleAuthProvider,
+  signInWithPopup,
+  signOut,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDQboa87yl_cJN4Nm8CaYcKWa94F-EVbyE",
+  authDomain: "js-ai-video-studio.firebaseapp.com",
+  projectId: "js-ai-video-studio",
+  storageBucket: "js-ai-video-studio.firebasestorage.app",
+  messagingSenderId: "556538555236",
+  appId: "1:556538555236:web:9098d28c8262c23a44e871",
+  measurementId: "G-31TQ17L17Q"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const provider = new GoogleAuthProvider();
+
+const googleBtn = document.getElementById("googleBtn");
+const logoutBtn = document.getElementById("logoutBtn");
+const userInfo = document.getElementById("userInfo");
+
+googleBtn.addEventListener("click", async () => {
+  googleBtn.disabled = true;
+  googleBtn.textContent = "Connecting to Google...";
+
+  try {
+    await signInWithPopup(auth, provider);
+  } catch (error) {
+    userInfo.textContent =
+      "Login error: " + error.message;
+  } finally {
+    googleBtn.disabled = false;
+    googleBtn.textContent = "Sign in with Google";
+  }
+});
+
+logoutBtn.addEventListener("click", async () => {
+  try {
+    await signOut(auth);
+  } catch (error) {
+    userInfo.textContent =
+      "Sign out error: " + error.message;
+  }
+});
+
+onAuthStateChanged(auth, (user) => {
+  if (user) {
+    userInfo.textContent =
+      "Welcome, " + (user.displayName || "User") +
+      " | " + user.email;
+
+    googleBtn.style.display = "none";
+    logoutBtn.style.display = "block";
+  } else {
+    userInfo.textContent = "You are not signed in.";
+    googleBtn.style.display = "block";
+    logoutBtn.style.display = "none";
+  }
+});
 </script>
 
 </body>
