@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,102 +7,30 @@
 
 <style>
 *{box-sizing:border-box}
-body{
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:#080b14;
-  color:#fff;
-}
-header{
-  padding:20px 15px;
-  text-align:center;
-  background:#101426;
-  border-bottom:1px solid #292d48;
-}
+body{margin:0;font-family:Arial,sans-serif;background:#080b14;color:#fff}
+header{padding:20px 15px;text-align:center;background:#101426;border-bottom:1px solid #292d48}
 .logo{font-size:25px;font-weight:bold;color:#a99aff}
 header p{color:#aaa;font-size:13px;margin:8px 0 0}
 main{max-width:760px;margin:25px auto;padding:15px}
-.panel{
-  background:#12182a;
-  border:1px solid #292f4d;
-  border-radius:17px;
-  padding:20px;
-  margin-bottom:18px;
-}
+.panel{background:#12182a;border:1px solid #292f4d;border-radius:17px;padding:20px;margin-bottom:18px}
 h2{font-size:20px;margin:0 0 16px}
 label{display:block;margin:15px 0 8px;color:#ddd;font-size:14px}
-textarea,select{
-  width:100%;
-  padding:14px;
-  border-radius:10px;
-  border:1px solid #343b5c;
-  background:#090e1c;
-  color:white;
-  font-size:15px;
-}
+textarea,select{width:100%;padding:14px;border-radius:10px;border:1px solid #343b5c;background:#090e1c;color:white;font-size:15px}
 textarea{min-height:130px;resize:vertical}
-button{
-  width:100%;
-  border:0;
-  border-radius:11px;
-  padding:15px;
-  margin-top:15px;
-  background:#8b7cff;
-  color:white;
-  font-size:16px;
-  font-weight:bold;
-  cursor:pointer;
-}
+button{width:100%;border:0;border-radius:11px;padding:15px;margin-top:15px;background:#8b7cff;color:white;font-size:16px;font-weight:bold;cursor:pointer}
 button:disabled{opacity:.55;cursor:wait}
 #googleBtn{background:#fff;color:#222}
 #logoutBtn{background:#292348}
-#userInfo{
-  margin-top:14px;
-  padding:12px;
-  border-radius:9px;
-  background:#090e1c;
-  color:#c9c1ff;
-  font-size:14px;
-  overflow-wrap:anywhere;
-}
-#status{
-  margin-top:15px;
-  padding:12px;
-  border-radius:9px;
-  background:#090e1c;
-  color:#c9c1ff;
-  overflow-wrap:anywhere;
-  font-size:14px;
-  white-space:pre-wrap;
-}
-video{
-  width:100%;
-  display:block;
-  margin-top:12px;
-  border-radius:12px;
-  background:#000;
-  max-height:500px;
-}
+#userInfo,#profileStatus,#status{margin-top:14px;padding:12px;border-radius:9px;background:#090e1c;color:#c9c1ff;font-size:14px;overflow-wrap:anywhere;white-space:pre-wrap}
+video{width:100%;display:block;margin-top:12px;border-radius:12px;background:#000;max-height:500px}
 .actions{display:flex;gap:10px;flex-wrap:wrap}
-.actions a{
-  flex:1;
-  min-width:130px;
-  text-align:center;
-  text-decoration:none;
-  padding:13px;
-  border-radius:10px;
-  margin-top:12px;
-  background:#292348;
-  color:white;
-  font-weight:bold;
-}
+.actions a{flex:1;min-width:130px;text-align:center;text-decoration:none;padding:13px;border-radius:10px;margin-top:12px;background:#292348;color:white;font-weight:bold}
 .small{font-size:12px;color:#999;line-height:1.6}
 footer{text-align:center;color:#777;padding:20px;font-size:12px}
 </style>
 </head>
 
 <body>
-
 <header>
   <div class="logo">JS AI Video Studio</div>
   <p>by Johnson | Create AI Videos</p>
@@ -111,73 +38,55 @@ footer{text-align:center;color:#777;padding:20px;font-size:12px}
 
 <main>
 
-  <!-- GOOGLE LOGIN -->
-  <section class="panel">
-    <h2>My Account</h2>
-    <p class="small">Sign in with Google to access your account.</p>
+<section class="panel">
+  <h2>My Account</h2>
+  <p class="small">Sign in with Google to access your account.</p>
+  <button id="googleBtn">Sign in with Google</button>
+  <div id="userInfo">You are not signed in.</div>
+  <div id="profileStatus">Account profile not connected.</div>
+  <button id="logoutBtn" style="display:none">Sign Out</button>
+</section>
 
-    <button id="googleBtn">Sign in with Google</button>
+<section class="panel">
+  <h2>Text to Video</h2>
 
-    <div id="userInfo">You are not signed in.</div>
+  <label for="prompt">Apna video prompt likhein</label>
+  <textarea id="prompt" placeholder="Describe the video you want to create..."></textarea>
 
-    <button id="logoutBtn" style="display:none">
-      Sign Out
-    </button>
-  </section>
+  <label for="ratio">Video Size</label>
+  <select id="ratio">
+    <option value="16:9">16:9 - YouTube</option>
+    <option value="9:16">9:16 - TikTok / Reels</option>
+    <option value="1:1">1:1 - Square</option>
+  </select>
 
-  <!-- TEXT TO VIDEO -->
-  <section class="panel">
-    <h2>Text to Video</h2>
+  <label for="duration">Video Duration</label>
+  <select id="duration">
+    <option value="5">5 seconds</option>
+    <option value="8">8 seconds</option>
+    <option value="10">10 seconds</option>
+  </select>
 
-    <label for="prompt">Apna video prompt likhein</label>
-    <textarea id="prompt"
-      placeholder="Describe the video you want to create..."></textarea>
+  <button id="generateBtn" onclick="generateVideo()">Generate Video</button>
+  <div id="status">Ready. Enter your prompt to start.</div>
+</section>
 
-    <label for="ratio">Video Size</label>
-    <select id="ratio">
-      <option value="16:9">16:9 - YouTube</option>
-      <option value="9:16">9:16 - TikTok / Reels</option>
-      <option value="1:1">1:1 - Square</option>
-    </select>
+<section class="panel" id="resultPanel" style="display:none">
+  <h2>Your Generated Video</h2>
+  <video id="videoPlayer" controls playsinline></video>
+  <div class="actions">
+    <a id="downloadBtn" href="#" target="_blank" rel="noopener">Download Video</a>
+    <a id="openBtn" href="#" target="_blank" rel="noopener">Open Video</a>
+  </div>
+</section>
 
-    <label for="duration">Video Duration</label>
-    <select id="duration">
-      <option value="5">5 seconds</option>
-      <option value="8">8 seconds</option>
-      <option value="10">10 seconds</option>
-    </select>
-
-    <button id="generateBtn" onclick="generateVideo()">
-      Generate Video
-    </button>
-
-    <div id="status">Ready. Enter your prompt to start.</div>
-  </section>
-
-  <!-- VIDEO RESULT -->
-  <section class="panel" id="resultPanel" style="display:none">
-    <h2>Your Generated Video</h2>
-
-    <video id="videoPlayer" controls playsinline></video>
-
-    <div class="actions">
-      <a id="downloadBtn" href="#" target="_blank" rel="noopener">
-        Download Video
-      </a>
-
-      <a id="openBtn" href="#" target="_blank" rel="noopener">
-        Open Video
-      </a>
-    </div>
-  </section>
-
-  <section class="panel">
-    <h2>About the Studio</h2>
-    <p class="small">
-      Create videos from text prompts using AI. Video generation time
-      depends on the AI service and server availability.
-    </p>
-  </section>
+<section class="panel">
+  <h2>About the Studio</h2>
+  <p class="small">
+    Create videos from text prompts using AI. Video generation time
+    depends on the AI service and server availability.
+  </p>
+</section>
 
 </main>
 
@@ -195,12 +104,9 @@ function findVideoUrl(data) {
   if (!data) return null;
 
   if (typeof data === "string") {
-    if (
-      data.startsWith("http://") ||
-      data.startsWith("https://") ||
-      data.startsWith("/api/video")
-    ) return data;
-
+    if (data.startsWith("http://") ||
+        data.startsWith("https://") ||
+        data.startsWith("/api/video")) return data;
     return null;
   }
 
@@ -213,22 +119,14 @@ function findVideoUrl(data) {
   }
 
   if (typeof data === "object") {
-    const possibleKeys = [
-      "videoUrl",
-      "video_url",
-      "url",
-      "video",
-      "path"
-    ];
-
-    for (const key of possibleKeys) {
+    for (const key of ["videoUrl","video_url","url","video","path"]) {
       if (data[key]) {
         const found = findVideoUrl(data[key]);
         if (found) return found;
       }
     }
 
-    for (const key of ["data", "result", "output", "value"]) {
+    for (const key of ["data","result","output","value"]) {
       if (data[key]) {
         const found = findVideoUrl(data[key]);
         if (found) return found;
@@ -240,8 +138,6 @@ function findVideoUrl(data) {
 }
 
 function makeAbsoluteVideoUrl(url) {
-  if (!url) return null;
-
   try {
     return new URL(url, WORKER_URL).href;
   } catch (error) {
@@ -262,6 +158,11 @@ async function generateVideo() {
     return;
   }
 
+  if (!window.studioAuth || !window.studioAuth.currentUser) {
+    showStatus("Please sign in with Google before generating a video.");
+    return;
+  }
+
   button.disabled = true;
   button.textContent = "Generating...";
   resultPanel.style.display = "none";
@@ -274,9 +175,7 @@ async function generateVideo() {
   try {
     const response = await fetch(WORKER_URL + "/api/generate", {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
+      headers: {"Content-Type":"application/json"},
       body: JSON.stringify({
         prompt: prompt,
         seed: 0,
@@ -297,35 +196,23 @@ async function generateVideo() {
     try {
       data = JSON.parse(responseText);
     } catch (error) {
-      throw new Error(
-        "Server returned an unreadable response: " +
-        responseText.slice(0, 500)
-      );
+      throw new Error("Server returned an unreadable response: " +
+        responseText.slice(0, 500));
     }
 
     if (!response.ok || data.success === false) {
-      throw new Error(
-        data.error ||
-        data.message ||
-        data.details ||
-        "Video generation failed. Server status: " + response.status
-      );
+      throw new Error(data.error || data.message ||
+        data.details || "Video generation failed. Status: " + response.status);
     }
 
     const foundUrl = findVideoUrl(data);
-
     if (!foundUrl) {
-      throw new Error(
-        "AI response received, but video link was not found. " +
-        JSON.stringify(data).slice(0, 700)
-      );
+      throw new Error("Video link was not found. " +
+        JSON.stringify(data).slice(0, 700));
     }
 
     const videoUrl = makeAbsoluteVideoUrl(foundUrl);
-
-    if (!videoUrl) {
-      throw new Error("Video link could not be opened.");
-    }
+    if (!videoUrl) throw new Error("Video link could not be opened.");
 
     player.src = videoUrl;
     player.load();
@@ -336,10 +223,7 @@ async function generateVideo() {
     resultPanel.style.display = "block";
     showStatus("Success! Your video is ready. Press play below.");
 
-    resultPanel.scrollIntoView({
-      behavior: "smooth",
-      block: "start"
-    });
+    resultPanel.scrollIntoView({behavior:"smooth",block:"start"});
 
   } catch (error) {
     showStatus("Error: " + error.message);
@@ -350,9 +234,8 @@ async function generateVideo() {
 }
 </script>
 
-<!-- FIREBASE GOOGLE AUTHENTICATION -->
 <script type="module">
-import { initializeApp }
+import {initializeApp}
   from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 
 import {
@@ -362,6 +245,15 @@ import {
   signOut,
   onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+import {
+  getFirestore,
+  doc,
+  getDoc,
+  setDoc,
+  updateDoc,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyDQboa87yl_cJN4Nm8CaYcKWa94F-EVbyE",
@@ -375,11 +267,43 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
+const db = getFirestore(app);
 const provider = new GoogleAuthProvider();
+
+window.studioAuth = auth;
 
 const googleBtn = document.getElementById("googleBtn");
 const logoutBtn = document.getElementById("logoutBtn");
 const userInfo = document.getElementById("userInfo");
+const profileStatus = document.getElementById("profileStatus");
+
+async function saveUserProfile(user) {
+  const userRef = doc(db, "users", user.uid);
+
+  try {
+    const userSnapshot = await getDoc(userRef);
+
+    const profile = {
+      email: user.email || "",
+      displayName: user.displayName || ""
+    };
+
+    if (userSnapshot.exists()) {
+      await updateDoc(userRef, profile);
+    } else {
+      await setDoc(userRef, {
+        ...profile,
+        createdAt: serverTimestamp()
+      });
+    }
+
+    profileStatus.textContent = "Your account profile is saved securely.";
+  } catch (error) {
+    console.error("Firestore profile error:", error);
+    profileStatus.textContent =
+      "Profile save error: " + error.message;
+  }
+}
 
 googleBtn.addEventListener("click", async () => {
   googleBtn.disabled = true;
@@ -388,8 +312,7 @@ googleBtn.addEventListener("click", async () => {
   try {
     await signInWithPopup(auth, provider);
   } catch (error) {
-    userInfo.textContent =
-      "Login error: " + error.message;
+    userInfo.textContent = "Login error: " + error.message;
   } finally {
     googleBtn.disabled = false;
     googleBtn.textContent = "Sign in with Google";
@@ -400,12 +323,11 @@ logoutBtn.addEventListener("click", async () => {
   try {
     await signOut(auth);
   } catch (error) {
-    userInfo.textContent =
-      "Sign out error: " + error.message;
+    userInfo.textContent = "Sign out error: " + error.message;
   }
 });
 
-onAuthStateChanged(auth, (user) => {
+onAuthStateChanged(auth, async (user) => {
   if (user) {
     userInfo.textContent =
       "Welcome, " + (user.displayName || "User") +
@@ -413,8 +335,12 @@ onAuthStateChanged(auth, (user) => {
 
     googleBtn.style.display = "none";
     logoutBtn.style.display = "block";
+    profileStatus.textContent = "Saving your account profile...";
+
+    await saveUserProfile(user);
   } else {
     userInfo.textContent = "You are not signed in.";
+    profileStatus.textContent = "Please sign in to save your profile.";
     googleBtn.style.display = "block";
     logoutBtn.style.display = "none";
   }
