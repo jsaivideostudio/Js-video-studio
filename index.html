@@ -8,7 +8,7 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#080b14;color:#fff}
-header{padding:20px 15px;text-align:center;background:#101426;border-bottom:1px solid #292d48}
+header{padding:22px 15px;text-align:center;background:#101426;border-bottom:1px solid #292d48}
 .logo{font-size:25px;font-weight:bold;color:#a99aff}
 header p{color:#aaa;font-size:13px;margin:8px 0 0}
 main{max-width:760px;margin:25px auto;padding:15px}
@@ -18,7 +18,7 @@ label{display:block;margin:15px 0 8px;color:#ddd;font-size:14px}
 textarea,select{width:100%;padding:14px;border-radius:10px;border:1px solid #343b5c;background:#090e1c;color:white;font-size:15px}
 textarea{min-height:130px;resize:vertical}
 button{width:100%;border:0;border-radius:11px;padding:15px;margin-top:15px;background:#8b7cff;color:white;font-size:16px;font-weight:bold;cursor:pointer}
-button:disabled{opacity:.55;cursor:wait}
+button:disabled{opacity:.55;cursor:not-allowed}
 #googleBtn{background:#fff;color:#222}
 #logoutBtn{background:#292348}
 #userInfo,#profileStatus,#status{margin-top:14px;padding:12px;border-radius:9px;background:#090e1c;color:#c9c1ff;font-size:14px;overflow-wrap:anywhere;white-space:pre-wrap}
@@ -27,6 +27,7 @@ video{width:100%;display:block;margin-top:12px;border-radius:12px;background:#00
 .actions a{flex:1;min-width:130px;text-align:center;text-decoration:none;padding:13px;border-radius:10px;margin-top:12px;background:#292348;color:white;font-weight:bold}
 .small{font-size:12px;color:#999;line-height:1.6}
 footer{text-align:center;color:#777;padding:20px;font-size:12px}
+.coming{border:1px dashed #555779;color:#c9c1ff;padding:13px;border-radius:10px;font-size:13px;line-height:1.6}
 </style>
 </head>
 
@@ -67,8 +68,16 @@ footer{text-align:center;color:#777;padding:20px;font-size:12px}
     <option value="10">10 seconds</option>
   </select>
 
-  <button id="generateBtn" onclick="generateVideo()">Generate Video</button>
+  <button id="generateBtn">Generate Video</button>
   <div id="status">Ready. Enter your prompt to start.</div>
+</section>
+
+<section class="panel">
+  <h2>Image to Video</h2>
+  <div class="coming">
+    Image-to-Video is planned and will be activated after its secure
+    backend connection is ready. It is not available yet.
+  </div>
 </section>
 
 <section class="panel" id="resultPanel" style="display:none">
@@ -84,7 +93,7 @@ footer{text-align:center;color:#777;padding:20px;font-size:12px}
   <h2>About the Studio</h2>
   <p class="small">
     Create videos from text prompts using AI. Video generation time
-    depends on the AI service and server availability.
+    depends on AI service availability and free usage limits.
   </p>
 </section>
 
@@ -104,9 +113,11 @@ function findVideoUrl(data) {
   if (!data) return null;
 
   if (typeof data === "string") {
-    if (data.startsWith("http://") ||
-        data.startsWith("https://") ||
-        data.startsWith("/api/video")) return data;
+    if (
+      data.startsWith("http://") ||
+      data.startsWith("https://") ||
+      data.startsWith("/api/video")
+    ) return data;
     return null;
   }
 
@@ -119,7 +130,7 @@ function findVideoUrl(data) {
   }
 
   if (typeof data === "object") {
-    for (const key of ["videoUrl","video_url","url","video","path"]) {
+    for (const key of ["videoUrl","video_url","url","video"]) {
       if (data[key]) {
         const found = findVideoUrl(data[key]);
         if (found) return found;
@@ -140,7 +151,7 @@ function findVideoUrl(data) {
 function makeAbsoluteVideoUrl(url) {
   try {
     return new URL(url, WORKER_URL).href;
-  } catch (error) {
+  } catch {
     return null;
   }
 }
@@ -178,15 +189,8 @@ async function generateVideo() {
       headers: {"Content-Type":"application/json"},
       body: JSON.stringify({
         prompt: prompt,
-        seed: 0,
-        randomize: true,
-        in_image: "",
-        in_last_image: "",
         aspect_ratio: ratio,
-        megapixels: 1,
-        duration: duration,
-        steps: 2,
-        remove_decoder: true
+        duration: duration
       })
     });
 
@@ -195,24 +199,33 @@ async function generateVideo() {
 
     try {
       data = JSON.parse(responseText);
-    } catch (error) {
-      throw new Error("Server returned an unreadable response: " +
-        responseText.slice(0, 500));
+    } catch {
+      throw new Error(
+        "Server returned an unreadable response: " +
+        responseText.slice(0, 400)
+      );
     }
 
     if (!response.ok || data.success === false) {
-      throw new Error(data.error || data.message ||
-        data.details || "Video generation failed. Status: " + response.status);
+      throw new Error(
+        data.error || data.message || "Video generation failed."
+      );
     }
 
     const foundUrl = findVideoUrl(data);
+
     if (!foundUrl) {
-      throw new Error("Video link was not found. " +
-        JSON.stringify(data).slice(0, 700));
+      throw new Error(
+        "Video link was not found. " +
+        JSON.stringify(data).slice(0, 500)
+      );
     }
 
     const videoUrl = makeAbsoluteVideoUrl(foundUrl);
-    if (!videoUrl) throw new Error("Video link could not be opened.");
+
+    if (!videoUrl) {
+      throw new Error("Video link could not be opened.");
+    }
 
     player.src = videoUrl;
     player.load();
@@ -222,7 +235,6 @@ async function generateVideo() {
 
     resultPanel.style.display = "block";
     showStatus("Success! Your video is ready. Press play below.");
-
     resultPanel.scrollIntoView({behavior:"smooth",block:"start"});
 
   } catch (error) {
@@ -232,6 +244,9 @@ async function generateVideo() {
     button.textContent = "Generate Video";
   }
 }
+
+document.getElementById("generateBtn")
+  .addEventListener("click", generateVideo);
 </script>
 
 <script type="module">
@@ -297,7 +312,7 @@ async function saveUserProfile(user) {
       });
     }
 
-    profileStatus.textContent = "Your account profile is saved securely.";
+    profileStatus.textContent = "Your account profile is saved.";
   } catch (error) {
     console.error("Firestore profile error:", error);
     profileStatus.textContent =
