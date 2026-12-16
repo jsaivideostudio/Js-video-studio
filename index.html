@@ -1,428 +1,515 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080817">
+<meta name="theme-color" content="#080612">
 <title>JS AI Video Studio by Johnson</title>
 
 <style>
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{
-  margin:0;
-  font-family:Arial,sans-serif;
-  color:#fff;
-  background:
-    radial-gradient(ellipse at 15% 5%,#30205c 0,transparent 35%),
-    radial-gradient(ellipse at 90% 25%,#142c59 0,transparent 35%),
-    #080817;
-  min-height:100vh;
+ margin:0;color:#fff;font-family:Arial,sans-serif;
+ background:
+ radial-gradient(ellipse at 10% 10%,#32105c88,transparent 35%),
+ radial-gradient(ellipse at 90% 35%,#082d6780,transparent 35%),
+ #080612;
+ min-height:100vh
 }
 header{
-  padding:18px 5%;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:15px;
-  border-bottom:1px solid #ffffff18;
-  background:#080817bb;
+ display:flex;align-items:center;justify-content:space-between;
+ gap:15px;padding:15px 5%;
+ background:#080612eF;border-bottom:1px solid #7048ff88;
+ position:relative;z-index:2;flex-wrap:wrap
 }
-.logo{font-size:20px;font-weight:800;color:#c5b8ff}
-.logo span{color:#fff}
-nav a{color:#ccc;text-decoration:none;font-size:13px;margin-left:15px}
-main{max-width:1050px;margin:auto;padding:25px 16px 50px}
-.hero{text-align:center;padding:55px 10px 35px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{
+ width:55px;height:55px;border:2px solid #ffc94a;
+ border-radius:15px;display:grid;place-items:center;
+ color:#ffcf56;font-size:24px;font-weight:900;
+ text-shadow:0 0 15px #ffb700;
+ box-shadow:0 0 18px #ffb70055,inset 0 0 15px #ffb70022;
+ position:relative
+}
+.logo:before{content:"♛";position:absolute;top:-16px;font-size:19px}
+.brand-name{font-size:19px;font-weight:900;line-height:1.3}
+.brand-name span{color:#ffd45c}
+.brand-sub{font-size:12px;color:#c6a9ff;font-style:italic}
+nav{display:flex;gap:18px;flex-wrap:wrap}
+nav a{color:#ddd;text-decoration:none;font-size:13px}
+nav a:hover{color:#ffd45c}
+main{max-width:1200px;margin:auto;padding:20px 15px 45px}
+.hero{
+ text-align:center;padding:55px 15px 40px;
+ border-bottom:1px solid #7048ff55;
+ position:relative;overflow:hidden
+}
+.hero:before,.hero:after{
+ content:"";position:absolute;width:230px;height:230px;
+ border:1px solid #8b51ff55;border-radius:50%;
+ box-shadow:0 0 40px #803dff44,inset 0 0 40px #803dff33;
+ pointer-events:none
+}
+.hero:before{left:-140px;top:5px}
+.hero:after{right:-140px;bottom:-100px}
 .tag{
-  display:inline-block;padding:8px 14px;border-radius:30px;
-  background:#a58aff18;border:1px solid #a58aff55;
-  color:#c9baff;font-size:12px
+ display:inline-block;border:1px solid #9d71ff;
+ border-radius:30px;padding:9px 16px;
+ color:#d7c5ff;background:#7b43ff20;font-size:12px
 }
-h1{font-size:clamp(35px,7vw,65px);line-height:1.08;margin:20px 0}
-.gradient{
-  background:linear-gradient(90deg,#b9a5ff,#73caff);
-  -webkit-background-clip:text;background-clip:text;color:transparent
+h1{font-size:clamp(36px,7vw,68px);margin:22px 0 12px;line-height:1.08}
+.gold{
+ background:linear-gradient(90deg,#fff0a6,#ffbf32,#fff0a6);
+ -webkit-background-clip:text;background-clip:text;color:transparent
 }
-.hero p{color:#b8b8ca;line-height:1.7;max-width:600px;margin:0 auto}
+.purple{
+ background:linear-gradient(90deg,#d9a6ff,#6e9cff);
+ -webkit-background-clip:text;background-clip:text;color:transparent
+}
+.hero p{color:#c1bad5;line-height:1.7;max-width:650px;margin:auto}
+.hero-points{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:22px}
+.hero-points span{
+ border:1px solid #ffffff25;background:#ffffff0b;
+ border-radius:30px;padding:10px 14px;font-size:12px;color:#e5dcff
+}
+.layout{
+ display:grid;grid-template-columns:245px minmax(0,1fr);
+ gap:18px;margin-top:22px
+}
 .panel{
-  background:linear-gradient(145deg,#17172d,#101326);
-  border:1px solid #ffffff18;border-radius:20px;
-  padding:22px;margin:18px 0;
-  box-shadow:0 15px 45px #0003
+ background:linear-gradient(145deg,#19132d,#101426);
+ border:1px solid #8056ff88;border-radius:18px;
+ padding:20px;box-shadow:0 10px 35px #0005;
+ margin-bottom:16px
 }
-h2{font-size:21px;margin:0 0 12px}
-.small{color:#aaaec5;font-size:13px;line-height:1.7}
-input,textarea,select{
-  width:100%;padding:14px;margin-top:9px;
-  border-radius:11px;border:1px solid #393957;
-  background:#090d1d;color:#fff;font-size:15px
+.panel h2{font-size:19px;margin:0 0 13px}
+.small{font-size:13px;color:#aaa9c2;line-height:1.7}
+.account{text-align:center}
+.account-icon{
+ width:72px;height:72px;border-radius:50%;
+ margin:15px auto;display:grid;place-items:center;
+ border:2px solid #ffcf56;color:#ffcf56;
+ font-size:32px;box-shadow:0 0 20px #ffbd4b55
 }
-textarea{min-height:125px;resize:vertical}
-label{display:block;color:#d5d4e5;font-size:13px;margin-top:17px}
+#userInfo,#profileStatus,#status{
+ background:#090b19;border:1px solid #ffffff1c;
+ border-radius:10px;padding:12px;margin-top:12px;
+ color:#d7caff;font-size:13px;overflow-wrap:anywhere;
+ white-space:pre-wrap;line-height:1.5
+}
 button{
-  border:0;border-radius:11px;padding:15px 18px;
-  background:linear-gradient(100deg,#8065f5,#438fe9);
-  color:white;font-size:15px;font-weight:bold;
-  cursor:pointer;width:100%;margin-top:15px
+ width:100%;padding:14px 16px;border:0;border-radius:11px;
+ margin-top:13px;font-size:14px;font-weight:bold;
+ color:white;cursor:pointer;
+ background:linear-gradient(100deg,#923dff,#356eff);
+ box-shadow:0 0 18px #713bff44
 }
 button:disabled{opacity:.55;cursor:not-allowed}
-#googleBtn{background:#fff;color:#222}
-#logoutBtn{background:#292642}
-#userInfo,#profileStatus,#status{
-  padding:12px;margin-top:12px;border-radius:10px;
-  background:#090d1d;color:#c9c1ff;
-  font-size:13px;overflow-wrap:anywhere;white-space:pre-wrap
+#googleBtn{background:#fff;color:#222;box-shadow:none}
+#logoutBtn{background:#30234a}
+.gold-button{
+ background:linear-gradient(100deg,#ffe17a,#ffae19);
+ color:#251600;box-shadow:0 0 20px #ffb82e55
 }
-.tools{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.premium{
+ border:1px solid #ffcf56;
+ box-shadow:0 0 20px #ffb82e22
+}
+.premium h2{color:#ffd45c}
+.premium li{font-size:13px;color:#ddd;margin:12px 0}
+.studio-title{display:flex;align-items:center;gap:10px}
+.studio-title span{font-size:25px;color:#c58aff}
+label{display:block;font-size:13px;color:#ddd;margin:17px 0 7px}
+textarea,select{
+ width:100%;padding:14px;border-radius:11px;
+ border:1px solid #65528f;background:#090d1d;
+ color:white;font-size:14px
+}
+textarea{min-height:125px;resize:vertical}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.generate{font-size:16px;padding:17px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tab{
+ flex:1;min-width:130px;padding:13px;border:1px solid #7451c9;
+ border-radius:11px;text-align:center;color:#ddd;
+ background:#100e22;font-size:13px
+}
+.tab.active{background:linear-gradient(100deg,#742bdb,#263fbd);color:white}
+.coming{
+ border:1px dashed #9874d8;border-radius:12px;
+ padding:18px;color:#d9c9ff;font-size:13px;line-height:1.7
+}
+.tools{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:12px
+}
 .tool{
-  padding:18px;border:1px solid #ffffff20;border-radius:16px;
-  background:#ffffff08
+ border:1px solid #ffffff25;border-radius:14px;
+ padding:17px;background:#ffffff08;min-height:120px
 }
-.tool .symbol{font-size:25px;margin-bottom:10px}
-.tool h3{font-size:15px;margin:5px 0}
-.tool p{font-size:12px;color:#aeb0c5;line-height:1.6;margin-bottom:0}
-.coming{color:#c7baff;font-size:11px;margin-top:10px}
-video{width:100%;margin-top:15px;border-radius:14px;background:#000}
+.tool-icon{font-size:25px;margin-bottom:10px}
+.tool h3{font-size:14px;margin:5px 0}
+.tool p{font-size:12px;color:#aaa9c2;line-height:1.5;margin:5px 0}
+.tool small{color:#c6a1ff}
+video{width:100%;max-height:430px;background:#000;border-radius:12px;margin-top:12px}
 .actions{display:flex;gap:10px;flex-wrap:wrap}
 .actions a{
-  flex:1;min-width:120px;text-align:center;
-  padding:13px;border-radius:10px;margin-top:12px;
-  background:#302753;color:#fff;text-decoration:none;font-weight:bold
+ flex:1;min-width:120px;text-align:center;
+ padding:13px;border-radius:10px;margin-top:12px;
+ background:#30234a;color:white;text-decoration:none;font-weight:bold
 }
-footer{text-align:center;color:#777;padding:25px;font-size:12px}
-@media(max-width:600px){
-  header{padding:15px;flex-wrap:wrap}
-  nav a{margin-left:9px}
-  .hero{padding-top:38px}
-  .tools{grid-template-columns:1fr}
-  .panel{padding:17px}
+footer{
+ border-top:1px solid #7048ff55;text-align:center;
+ padding:22px 12px;color:#aaa;font-size:12px
+}
+@media(max-width:750px){
+ .layout{grid-template-columns:1fr}
+ .tools{grid-template-columns:repeat(2,1fr)}
+ header{padding:13px}
+ nav{gap:12px}
+}
+@media(max-width:430px){
+ .tools{grid-template-columns:1fr 1fr}
+ .panel{padding:16px}
+ .controls{grid-template-columns:1fr}
+ .brand-name{font-size:16px}
+ nav a{font-size:12px}
 }
 </style>
 </head>
 
 <body>
 <header>
-  <div class="logo">JS <span>AI VIDEO STUDIO</span></div>
-  <nav>
-    <a href="#studio">Studio</a>
-    <a href="#tools">Tools</a>
-    <a href="#account">Account</a>
-  </nav>
+ <div class="brand">
+  <div class="logo">JS</div>
+  <div>
+   <div class="brand-name">JS AI Video <span>Studio</span></div>
+   <div class="brand-sub">by Johnson · Create Without Limits</div>
+  </div>
+ </div>
+ <nav>
+  <a href="#home">Home</a>
+  <a href="#studio">Studio</a>
+  <a href="#tools">Tools</a>
+  <a href="#account">Account</a>
+ </nav>
 </header>
 
 <main>
-  <section class="hero">
-    <div class="tag">✦ YOUR CREATIVE AI STUDIO</div>
-    <h1>Create Beyond<br><span class="gradient">Imagination.</span></h1>
-    <p>Turn your ideas into videos and explore a new world of AI creativity with JS AI Video Studio by Johnson.</p>
-  </section>
+<section class="hero" id="home">
+ <div class="tag">♛ THE CREATOR'S DIGITAL KINGDOM</div>
+ <h1><span class="gold">JS AI VIDEO</span><br><span class="purple">STUDIO</span></h1>
+ <h2 class="gold">by Johnson</h2>
+ <p>Turn your imagination into extraordinary creations. One powerful creative studio for your ideas, videos and future.</p>
+ <div class="hero-points">
+  <span>✦ AI Creativity</span>
+  <span>✦ Mobile Friendly</span>
+  <span>✦ Your Creative Space</span>
+ </div>
+</section>
 
-  <section class="panel" id="account">
-    <h2>👤 My Account</h2>
-    <p class="small">Sign in with Google to access your studio account.</p>
-    <button id="googleBtn">Continue with Google</button>
-    <div id="userInfo">You are not signed in.</div>
-    <div id="profileStatus">Your account profile is not connected.</div>
-    <button id="logoutBtn" style="display:none">Sign Out</button>
-  </section>
+<div class="layout">
+<aside>
+ <section class="panel account" id="account">
+  <h2>♙ My Account</h2>
+  <div class="account-icon">♛</div>
+  <div id="userInfo">You are not signed in.</div>
+  <div id="profileStatus">Please sign in to connect your profile.</div>
+  <button id="googleBtn">Continue with Google</button>
+  <button id="logoutBtn" style="display:none">Sign Out</button>
+ </section>
 
-  <section class="panel" id="studio">
-    <h2>🎬 AI Video Generator</h2>
-    <p class="small">Describe your idea and create an AI video.</p>
+ <section class="panel premium">
+  <h2>♛ Premium Studio</h2>
+  <p class="small">Premium membership features planned for a future release.</p>
+  <ul>
+   <li>✓ Higher generation limits</li>
+   <li>✓ High quality exports</li>
+   <li>✓ Priority processing</li>
+   <li>✓ More creative tools</li>
+  </ul>
+  <button class="gold-button" onclick="alert('Premium membership is not available yet.')">Explore Premium</button>
+ </section>
+</aside>
 
-    <label for="prompt">Your video prompt</label>
-    <textarea id="prompt" placeholder="A cinematic view of a futuristic city at sunset..."></textarea>
+<div>
+ <section class="panel" id="studio">
+  <div class="studio-title">
+   <span>✧</span><h2>AI Video Creator</h2>
+  </div>
+  <p class="small">Bring your next big idea to life.</p>
 
+  <div class="tabs">
+   <div class="tab active">🎬 Text to Video</div>
+   <div class="tab">▧ Image to Video · Coming Soon</div>
+  </div>
+
+  <label for="prompt">Your video prompt</label>
+  <textarea id="prompt" placeholder="Describe your video idea..."></textarea>
+
+  <div class="controls">
+   <div>
     <label for="ratio">Video format</label>
     <select id="ratio">
-      <option value="16:9">16:9 — YouTube</option>
-      <option value="9:16">9:16 — Reels / TikTok</option>
-      <option value="1:1">1:1 — Square</option>
+     <option value="16:9">16:9 — YouTube</option>
+     <option value="9:16">9:16 — Reels / TikTok</option>
+     <option value="1:1">1:1 — Square</option>
     </select>
-
-    <label for="duration">Video duration</label>
+   </div>
+   <div>
+    <label for="duration">Duration</label>
     <select id="duration">
-      <option value="5">5 seconds</option>
-      <option value="8">8 seconds</option>
-      <option value="10">10 seconds</option>
+     <option value="5">5 seconds</option>
+     <option value="8">8 seconds</option>
+     <option value="10">10 seconds</option>
     </select>
+   </div>
+  </div>
 
-    <button id="generateBtn">✨ Generate Video</button>
-    <div id="status">Ready. Enter your prompt to begin.</div>
-  </section>
+  <button class="generate" id="generateBtn">✦ Generate Video</button>
+  <div id="status">● Ready. Enter your prompt to begin.</div>
+ </section>
 
-  <section class="panel" id="tools">
-    <h2>✦ Explore Creative Tools</h2>
-    <p class="small">More creator tools are planned for this studio.</p>
-    <div class="tools">
-      <div class="tool">
-        <div class="symbol">🎥</div>
-        <h3>Text to Video</h3>
-        <p>Turn written ideas into AI videos.</p>
-        <div class="coming">Available above</div>
-      </div>
-      <div class="tool">
-        <div class="symbol">🖼️</div>
-        <h3>Image to Video</h3>
-        <p>Bring your pictures to life with AI motion.</p>
-        <div class="coming">Coming soon</div>
-      </div>
-      <div class="tool">
-        <div class="symbol">🎨</div>
-        <h3>Photo Studio</h3>
-        <p>Photo editing and creative image tools.</p>
-        <div class="coming">Coming soon</div>
-      </div>
-      <div class="tool">
-        <div class="symbol">✂️</div>
-        <h3>Video Editor</h3>
-        <p>Editing, captions and video formats.</p>
-        <div class="coming">Coming soon</div>
-      </div>
-      <div class="tool">
-        <div class="symbol">✍️</div>
-        <h3>AI Content Assistant</h3>
-        <p>Ideas, scripts, captions and hashtags.</p>
-        <div class="coming">Coming soon</div>
-      </div>
-      <div class="tool">
-        <div class="symbol">📁</div>
-        <h3>My Projects</h3>
-        <p>Your creative project history.</p>
-        <div class="coming">Coming soon</div>
-      </div>
-    </div>
-  </section>
+ <section class="panel" id="tools">
+  <h2>✧ Explore Creative Tools</h2>
+  <p class="small">Your creative universe is growing.</p>
+  <div class="tools">
+   <div class="tool">
+    <div class="tool-icon">🎬</div>
+    <h3>Text to Video</h3>
+    <p>Turn words into AI videos.</p>
+    <small>Available</small>
+   </div>
+   <div class="tool">
+    <div class="tool-icon">▧</div>
+    <h3>Image to Video</h3>
+    <p>Bring your photos to life.</p>
+    <small>Coming soon</small>
+   </div>
+   <div class="tool">
+    <div class="tool-icon">✧</div>
+    <h3>Photo Studio</h3>
+    <p>Enhance and edit images.</p>
+    <small>Coming soon</small>
+   </div>
+   <div class="tool">
+    <div class="tool-icon">✂</div>
+    <h3>Video Editor</h3>
+    <p>Trim, resize and add captions.</p>
+    <small>Coming soon</small>
+   </div>
+   <div class="tool">
+    <div class="tool-icon">✍</div>
+    <h3>AI Assistant</h3>
+    <p>Ideas, scripts and captions.</p>
+    <small>Coming soon</small>
+   </div>
+   <div class="tool">
+    <div class="tool-icon">▣</div>
+    <h3>My Projects</h3>
+    <p>Your creative workspace.</p>
+    <small>Coming soon</small>
+   </div>
+  </div>
+ </section>
 
-  <section class="panel" id="resultPanel" style="display:none">
-    <h2>Your Generated Video</h2>
-    <video id="videoPlayer" controls playsinline></video>
-    <div class="actions">
-      <a id="downloadBtn" href="#" target="_blank" rel="noopener">Download Video</a>
-      <a id="openBtn" href="#" target="_blank" rel="noopener">Open Video</a>
-    </div>
-  </section>
+ <section class="panel" id="resultPanel" style="display:none">
+  <h2>✦ Your Generated Video</h2>
+  <video id="videoPlayer" controls playsinline></video>
+  <div class="actions">
+   <a id="downloadBtn" href="#" target="_blank" rel="noopener">↓ Download Video</a>
+   <a id="openBtn" href="#" target="_blank" rel="noopener">↗ Open Video</a>
+  </div>
+ </section>
+</div>
+</div>
 </main>
 
-<footer>JS AI Video Studio by Johnson · Create Without Limits</footer>
+<footer>
+ ♛ JS AI Video Studio by Johnson · Create Without Limits
+</footer>
 
 <script>
 const WORKER_URL = "https://js-ai-video-studio-api.tiktoktest705.workers.dev";
 
 function showStatus(message){
-  document.getElementById("status").textContent = message;
+ document.getElementById("status").textContent = message;
 }
 
 function findVideoUrl(data){
-  if(!data) return null;
-
-  if(typeof data === "string"){
-    if(data.startsWith("http://") ||
-       data.startsWith("https://") ||
-       data.startsWith("/api/video")) return data;
-    return null;
-  }
-
-  if(Array.isArray(data)){
-    for(const item of data){
-      const found = findVideoUrl(item);
-      if(found) return found;
-    }
-  }
-
-  if(typeof data === "object"){
-    for(const key of ["videoUrl","video_url","url","video","data","result","output","value"]){
-      if(data[key]){
-        const found = findVideoUrl(data[key]);
-        if(found) return found;
-      }
-    }
-  }
+ if(!data)return null;
+ if(typeof data==="string"){
+  if(data.startsWith("http://")||data.startsWith("https://")||data.startsWith("/api/video"))return data;
   return null;
+ }
+ if(Array.isArray(data)){
+  for(const item of data){
+   const found=findVideoUrl(item);
+   if(found)return found;
+  }
+ }
+ if(typeof data==="object"){
+  for(const key of ["videoUrl","video_url","url","video","data","result","output","value"]){
+   if(data[key]){
+    const found=findVideoUrl(data[key]);
+    if(found)return found;
+   }
+  }
+ }
+ return null;
 }
 
 async function generateVideo(){
-  const prompt = document.getElementById("prompt").value.trim();
-  const ratio = document.getElementById("ratio").value;
-  const duration = Number(document.getElementById("duration").value);
-  const button = document.getElementById("generateBtn");
-  const resultPanel = document.getElementById("resultPanel");
-  const player = document.getElementById("videoPlayer");
+ const prompt=document.getElementById("prompt").value.trim();
+ const ratio=document.getElementById("ratio").value;
+ const duration=Number(document.getElementById("duration").value);
+ const button=document.getElementById("generateBtn");
+ const resultPanel=document.getElementById("resultPanel");
+ const player=document.getElementById("videoPlayer");
 
-  if(!prompt){
-    showStatus("Please enter a video prompt first.");
-    return;
+ if(!prompt){showStatus("Please enter a video prompt first.");return;}
+ if(!window.studioAuth||!window.studioAuth.currentUser){
+  showStatus("Please sign in with Google first.");return;
+ }
+
+ button.disabled=true;
+ button.textContent="Generating...";
+ resultPanel.style.display="none";
+ player.pause();
+ player.removeAttribute("src");
+ player.load();
+ showStatus("Your AI video is being generated. Please wait...");
+
+ try{
+  const user=window.studioAuth.currentUser;
+  const token=await user.getIdToken();
+  const response=await fetch(WORKER_URL+"/api/generate",{
+   method:"POST",
+   headers:{
+    "Content-Type":"application/json",
+    "Authorization":"Bearer "+token
+   },
+   body:JSON.stringify({
+    prompt:prompt,
+    aspect_ratio:ratio,
+    duration:duration
+   })
+  });
+
+  const responseText=await response.text();
+  let data;
+  try{data=JSON.parse(responseText);}
+  catch{throw new Error("Server returned an unreadable response.");}
+
+  if(!response.ok||data.success===false){
+   throw new Error(data.error||data.message||"Video generation failed.");
   }
 
-  if(!window.studioAuth || !window.studioAuth.currentUser){
-    showStatus("Please sign in with Google first.");
-    return;
-  }
+  const foundUrl=findVideoUrl(data);
+  if(!foundUrl)throw new Error("Video link was not found.");
 
-  button.disabled = true;
-  button.textContent = "Generating...";
-  resultPanel.style.display = "none";
-  player.pause();
-  player.removeAttribute("src");
+  const videoUrl=new URL(foundUrl,WORKER_URL).href;
+  player.src=videoUrl;
   player.load();
-  showStatus("Your video is being generated. Please wait...");
-
-  try{
-    const response = await fetch(WORKER_URL + "/api/generate",{
-      method:"POST",
-      headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({
-        prompt:prompt,
-        aspect_ratio:ratio,
-        duration:duration
-      })
-    });
-
-    const responseText = await response.text();
-    let data;
-
-    try{
-      data = JSON.parse(responseText);
-    }catch{
-      throw new Error("Server returned an unreadable response.");
-    }
-
-    if(!response.ok || data.success === false){
-      throw new Error(data.error || data.message || "Video generation failed.");
-    }
-
-    const foundUrl = findVideoUrl(data);
-    if(!foundUrl) throw new Error("Video link was not found in the server response.");
-
-    const videoUrl = new URL(foundUrl,WORKER_URL).href;
-
-    player.src = videoUrl;
-    player.load();
-    document.getElementById("downloadBtn").href = videoUrl;
-    document.getElementById("openBtn").href = videoUrl;
-
-    resultPanel.style.display = "block";
-    showStatus("Success! Your video is ready. Press play below.");
-    resultPanel.scrollIntoView({behavior:"smooth"});
-
-  }catch(error){
-    showStatus("Error: " + error.message);
-  }finally{
-    button.disabled = false;
-    button.textContent = "✨ Generate Video";
-  }
+  document.getElementById("downloadBtn").href=videoUrl;
+  document.getElementById("openBtn").href=videoUrl;
+  resultPanel.style.display="block";
+  showStatus("Success! Your video is ready.");
+  resultPanel.scrollIntoView({behavior:"smooth"});
+ }catch(error){
+  showStatus("Error: "+error.message);
+ }finally{
+  button.disabled=false;
+  button.textContent="✦ Generate Video";
+ }
 }
 
 document.getElementById("generateBtn")
-  .addEventListener("click",generateVideo);
+ .addEventListener("click",generateVideo);
 </script>
 
 <script type="module">
 import {initializeApp}
-  from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-
+ from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 import {
-  getAuth,
-  GoogleAuthProvider,
-  signInWithPopup,
-  signOut,
-  onAuthStateChanged
+ getAuth,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-
 import {
-  getFirestore,
-  doc,
-  getDoc,
-  setDoc,
-  updateDoc,
-  serverTimestamp
+ getFirestore,doc,getDoc,setDoc,updateDoc,serverTimestamp
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
-const firebaseConfig = {
-  apiKey: "AIzaSyDQboa87yl_cJN4Nm8CaYcKWa94F-EVbyE",
-  authDomain: "js-ai-video-studio.firebaseapp.com",
-  projectId: "js-ai-video-studio",
-  storageBucket: "js-ai-video-studio.firebasestorage.app",
-  messagingSenderId: "556538555236",
-  appId: "1:556538555236:web:9098d28c8262c23a44e871",
-  measurementId: "G-31TQ17L17Q"
+const firebaseConfig={
+ apiKey:"AIzaSyDQboa87yl_cJN4Nm8CaYcKWa94F-EVbyE",
+ authDomain:"js-ai-video-studio.firebaseapp.com",
+ projectId:"js-ai-video-studio",
+ storageBucket:"js-ai-video-studio.firebasestorage.app",
+ messagingSenderId:"556538555236",
+ appId:"1:556538555236:web:9098d28c8262c23a44e871",
+ measurementId:"G-31TQ17L17Q"
 };
 
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
-const provider = new GoogleAuthProvider();
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+const provider=new GoogleAuthProvider();
+window.studioAuth=auth;
 
-window.studioAuth = auth;
-
-const googleBtn = document.getElementById("googleBtn");
-const logoutBtn = document.getElementById("logoutBtn");
-const userInfo = document.getElementById("userInfo");
-const profileStatus = document.getElementById("profileStatus");
+const googleBtn=document.getElementById("googleBtn");
+const logoutBtn=document.getElementById("logoutBtn");
+const userInfo=document.getElementById("userInfo");
+const profileStatus=document.getElementById("profileStatus");
 
 async function saveUserProfile(user){
-  const userRef = doc(db,"users",user.uid);
-
-  try{
-    const snapshot = await getDoc(userRef);
-    const profile = {
-      email:user.email || "",
-      displayName:user.displayName || ""
-    };
-
-    if(snapshot.exists()){
-      await updateDoc(userRef,profile);
-    }else{
-      await setDoc(userRef,{
-        ...profile,
-        createdAt:serverTimestamp()
-      });
-    }
-
-    profileStatus.textContent = "Your account profile is saved.";
-  }catch(error){
-    console.error("Profile save error:",error);
-    profileStatus.textContent = "Profile save error: " + error.message;
+ const userRef=doc(db,"users",user.uid);
+ try{
+  const snapshot=await getDoc(userRef);
+  const profile={
+   email:user.email||"",
+   displayName:user.displayName||""
+  };
+  if(snapshot.exists()){
+   await updateDoc(userRef,profile);
+  }else{
+   await setDoc(userRef,{...profile,createdAt:serverTimestamp()});
   }
+  profileStatus.textContent="Your account profile is saved.";
+ }catch(error){
+  console.error(error);
+  profileStatus.textContent="Profile save error: "+error.message;
+ }
 }
 
 googleBtn.addEventListener("click",async()=>{
-  googleBtn.disabled = true;
-  googleBtn.textContent = "Connecting to Google...";
-
-  try{
-    await signInWithPopup(auth,provider);
-  }catch(error){
-    userInfo.textContent = "Login error: " + error.message;
-  }finally{
-    googleBtn.disabled = false;
-    googleBtn.textContent = "Continue with Google";
-  }
+ googleBtn.disabled=true;
+ googleBtn.textContent="Connecting to Google...";
+ try{
+  await signInWithPopup(auth,provider);
+ }catch(error){
+  userInfo.textContent="Login error: "+error.message;
+ }finally{
+  googleBtn.disabled=false;
+  googleBtn.textContent="Continue with Google";
+ }
 });
 
 logoutBtn.addEventListener("click",async()=>{
-  try{
-    await signOut(auth);
-  }catch(error){
-    userInfo.textContent = "Sign out error: " + error.message;
-  }
+ try{await signOut(auth);}
+ catch(error){userInfo.textContent="Sign out error: "+error.message;}
 });
 
 onAuthStateChanged(auth,async(user)=>{
-  if(user){
-    userInfo.textContent = "Welcome, " +
-      (user.displayName || "User") + " | " + user.email;
-
-    googleBtn.style.display = "none";
-    logoutBtn.style.display = "block";
-    profileStatus.textContent = "Saving your account profile...";
-    await saveUserProfile(user);
-  }else{
-    userInfo.textContent = "You are not signed in.";
-    profileStatus.textContent = "Please sign in to save your profile.";
-    googleBtn.style.display = "block";
-    logoutBtn.style.display = "none";
-  }
+ if(user){
+  userInfo.textContent="Welcome, "+(user.displayName||"User")+" | "+user.email;
+  googleBtn.style.display="none";
+  logoutBtn.style.display="block";
+  profileStatus.textContent="Saving your account profile...";
+  await saveUserProfile(user);
+ }else{
+  userInfo.textContent="You are not signed in.";
+  profileStatus.textContent="Please sign in to save your profile.";
+  googleBtn.style.display="block";
+  logoutBtn.style.display="none";
+ }
 });
 </script>
 </body>
