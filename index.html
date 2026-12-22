@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -40,11 +41,14 @@ h1{font-size:clamp(36px,7vw,68px);margin:22px 0 12px;line-height:1.08}
 #creditsInfo{background:#17132b;border:1px solid #ffcf56;border-radius:10px;padding:13px;margin-top:12px;color:#ffd45c;font-weight:bold;font-size:15px;box-shadow:0 0 15px #ffb82e22}
 button{width:100%;padding:14px 16px;border:0;border-radius:11px;margin-top:13px;font-size:14px;font-weight:bold;color:white;cursor:pointer;background:linear-gradient(100deg,#923dff,#356eff);box-shadow:0 0 18px #713bff44}
 button:disabled{opacity:.55;cursor:not-allowed}
-#googleBtn{background:#fff;color:#222;box-shadow:none}#logoutBtn{background:#30234a}
+#googleBtn{background:#fff;color:#222;box-shadow:none}
+#logoutBtn{background:#30234a}
 .gold-button{background:linear-gradient(100deg,#ffe17a,#ffae19);color:#251600;box-shadow:0 0 20px #ffb82e55}
-.premium{border:1px solid #ffcf56;box-shadow:0 0 20px #ffb82e22}.premium h2{color:#ffd45c}
+.premium{border:1px solid #ffcf56;box-shadow:0 0 20px #ffb82e22}
+.premium h2{color:#ffd45c}
 .premium li{font-size:13px;color:#ddd;margin:12px 0}
-.studio-title{display:flex;align-items:center;gap:10px}.studio-title span{font-size:25px;color:#c58aff}
+.studio-title{display:flex;align-items:center;gap:10px}
+.studio-title span{font-size:25px;color:#c58aff}
 label{display:block;font-size:13px;color:#ddd;margin:17px 0 7px}
 textarea,select{width:100%;padding:14px;border-radius:11px;border:1px solid #65528f;background:#090d1d;color:white;font-size:14px}
 textarea{min-height:125px;resize:vertical}
@@ -55,15 +59,18 @@ textarea{min-height:125px;resize:vertical}
 .tab.active{background:linear-gradient(100deg,#742bdb,#263fbd);color:white}
 .tools{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .tool{border:1px solid #ffffff25;border-radius:14px;padding:17px;background:#ffffff08;min-height:120px}
-.tool-icon{font-size:25px;margin-bottom:10px}.tool h3{font-size:14px;margin:5px 0}
-.tool p{font-size:12px;color:#aaa9c2;line-height:1.5;margin:5px 0}.tool small{color:#c6a1ff}
+.tool-icon{font-size:25px;margin-bottom:10px}
+.tool h3{font-size:14px;margin:5px 0}
+.tool p{font-size:12px;color:#aaa9c2;line-height:1.5;margin:5px 0}
+.tool small{color:#c6a1ff}
 video{width:100%;max-height:430px;background:#000;border-radius:12px;margin-top:12px}
 .actions{display:flex;gap:10px;flex-wrap:wrap}
 .actions a{flex:1;min-width:120px;text-align:center;padding:13px;border-radius:10px;margin-top:12px;background:#30234a;color:white;text-decoration:none;font-weight:bold}
 .history-item{border:1px solid #ffffff24;background:#ffffff08;border-radius:12px;padding:14px;margin-top:12px}
 .history-item p{color:#ddd;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
 .history-item small{color:#aaa9c2}
-.history-item a{display:inline-block;margin:8px 10px 0 0;color:#ffd45c;font-size:13px;font-weight:bold}
+.history-item video{display:block;width:100%;max-height:300px;object-fit:contain;background:#000;border-radius:12px;margin:12px 0}
+.history-item a{display:inline-block;margin:8px 12px 0 0;color:#ffd45c;font-size:13px;font-weight:bold}
 footer{border-top:1px solid #7048ff55;text-align:center;padding:22px 12px;color:#aaa;font-size:12px}
 @media(max-width:750px){.layout{grid-template-columns:1fr}.tools{grid-template-columns:repeat(2,1fr)}header{padding:13px}nav{gap:12px}}
 @media(max-width:430px){.tools{grid-template-columns:1fr 1fr}.panel{padding:16px}.controls{grid-template-columns:1fr}.brand-name{font-size:16px}nav a{font-size:12px}}
@@ -71,52 +78,101 @@ footer{border-top:1px solid #7048ff55;text-align:center;padding:22px 12px;color:
 </head>
 <body>
 <header>
- <div class="brand"><div class="logo">JS</div><div><div class="brand-name">JS AI Video <span>Studio</span></div><div class="brand-sub">by Johnson · Create Without Limits</div></div></div>
- <nav><a href="#home">Home</a><a href="#studio">Studio</a><a href="#tools">Tools</a><a href="#history">History</a><a href="#account">Account</a></nav>
+ <div class="brand">
+  <div class="logo">JS</div>
+  <div>
+   <div class="brand-name">JS AI Video <span>Studio</span></div>
+   <div class="brand-sub">by Johnson · Create Without Limits</div>
+  </div>
+ </div>
+ <nav>
+  <a href="#home">Home</a>
+  <a href="#studio">Studio</a>
+  <a href="#tools">Tools</a>
+  <a href="#history">History</a>
+  <a href="#account">Account</a>
+ </nav>
 </header>
+
 <main>
 <section class="hero" id="home">
  <div class="tag">♛ THE CREATOR'S DIGITAL KINGDOM</div>
  <h1><span class="gold">JS AI VIDEO</span><br><span class="purple">STUDIO</span></h1>
  <h2 class="gold">by Johnson</h2>
  <p>Turn your imagination into extraordinary creations. One powerful creative studio for your ideas, videos and future.</p>
- <div class="hero-points"><span>✦ AI Creativity</span><span>✦ Mobile Friendly</span><span>✦ Your Creative Space</span></div>
+ <div class="hero-points">
+  <span>✦ AI Creativity</span>
+  <span>✦ Mobile Friendly</span>
+  <span>✦ Your Creative Space</span>
+ </div>
 </section>
+
 <div class="layout">
 <aside>
  <section class="panel account" id="account">
-  <h2>♙ My Account</h2><div class="account-icon">♛</div>
+  <h2>♙ My Account</h2>
+  <div class="account-icon">♛</div>
   <div id="userInfo">You are not signed in.</div>
   <div id="profileStatus">Please sign in to connect your profile.</div>
   <div id="creditsInfo">Free Credits: Sign in to check</div>
   <button id="googleBtn">Continue with Google</button>
   <button id="logoutBtn" style="display:none">Sign Out</button>
  </section>
+
  <section class="panel premium">
-  <h2>♛ Premium Studio</h2><p class="small">Premium membership features planned for a future release.</p>
-  <ul><li>✓ Higher generation limits</li><li>✓ High quality exports</li><li>✓ Priority processing</li><li>✓ More creative tools</li></ul>
+  <h2>♛ Premium Studio</h2>
+  <p class="small">Premium membership features planned for a future release.</p>
+  <ul>
+   <li>✓ Higher generation limits</li>
+   <li>✓ High quality exports</li>
+   <li>✓ Priority processing</li>
+   <li>✓ More creative tools</li>
+  </ul>
   <button class="gold-button" onclick="alert('Premium membership is not available yet.')">Explore Premium</button>
  </section>
 </aside>
+
 <div>
  <section class="panel" id="studio">
   <div class="studio-title"><span>✧</span><h2>AI Video Creator</h2></div>
   <p class="small">Bring your next big idea to life.</p>
-  <div class="tabs"><div class="tab active">🎬 Text to Video</div><div class="tab">▧ Image to Video · Coming Soon</div></div>
-  <label for="prompt">Your video prompt</label><textarea id="prompt" placeholder="Describe your video idea..."></textarea>
+  <div class="tabs">
+   <div class="tab active">🎬 Text to Video</div>
+   <div class="tab">▧ Image to Video · Coming Soon</div>
+  </div>
+  <label for="prompt">Your video prompt</label>
+  <textarea id="prompt" placeholder="Describe your video idea..."></textarea>
   <div class="controls">
-   <div><label for="ratio">Video format</label><select id="ratio"><option value="16:9">16:9 — YouTube</option><option value="9:16">9:16 — Reels / TikTok</option><option value="1:1">1:1 — Square</option></select></div>
-   <div><label for="duration">Duration</label><select id="duration"><option value="5">5 seconds</option><option value="8">8 seconds</option><option value="10">10 seconds</option></select></div>
+   <div>
+    <label for="ratio">Video format</label>
+    <select id="ratio">
+     <option value="16:9">16:9 — YouTube</option>
+     <option value="9:16">9:16 — Reels / TikTok</option>
+     <option value="1:1">1:1 — Square</option>
+    </select>
+   </div>
+   <div>
+    <label for="duration">Duration</label>
+    <select id="duration">
+     <option value="5">5 seconds</option>
+     <option value="8">8 seconds</option>
+     <option value="10">10 seconds</option>
+    </select>
+   </div>
   </div>
   <button class="generate" id="generateBtn">✦ Generate Video</button>
   <div id="status">● Ready. Enter your prompt to begin.</div>
  </section>
+
  <section class="panel" id="resultPanel" style="display:none">
-  <h2>✦ Your Generated Video</h2><video id="videoPlayer" controls playsinline></video>
-  <div class="actions"><a id="downloadBtn" href="#" target="_blank" rel="noopener">↓ Download Video</a><a id="openBtn" href="#" target="_blank" rel="noopener">↗ Open Video</a></div>
+  <h2>✦ Your Generated Video</h2>
+  <video id="videoPlayer" controls playsinline></video>
+  <div class="actions">
+   <a id="downloadBtn" href="#" target="_blank" rel="noopener">↓ Download Video</a>
+   <a id="openBtn" href="#" target="_blank" rel="noopener">↗ Open Video</a>
+  </div>
  </section>
 
- <!-- VIDEO HISTORY -->
  <section class="panel" id="history">
   <h2>🕘 My Video History</h2>
   <p class="small">Your latest 50 generated videos. Sign in to view your history.</p>
@@ -126,7 +182,8 @@ footer{border-top:1px solid #7048ff55;text-align:center;padding:22px 12px;color:
  </section>
 
  <section class="panel" id="tools">
-  <h2>✧ Explore Creative Tools</h2><p class="small">Your creative universe is growing.</p>
+  <h2>✧ Explore Creative Tools</h2>
+  <p class="small">Your creative universe is growing.</p>
   <div class="tools">
    <div class="tool"><div class="tool-icon">🎬</div><h3>Text to Video</h3><p>Turn words into AI videos.</p><small>Available</small></div>
    <div class="tool"><div class="tool-icon">▧</div><h3>Image to Video</h3><p>Bring your photos to life.</p><small>Coming soon</small></div>
@@ -139,24 +196,37 @@ footer{border-top:1px solid #7048ff55;text-align:center;padding:22px 12px;color:
 </div>
 </div>
 </main>
+
 <footer>♛ JS AI Video Studio by Johnson · Create Without Limits</footer>
 
 <script>
-const WORKER_URL = "https://js-ai-video-studio-api.tiktoktest705.workers.dev";
+const WORKER_URL="https://js-ai-video-studio-api.tiktoktest705.workers.dev";
 
 function showStatus(message){
- document.getElementById("status").textContent = message;
+ document.getElementById("status").textContent=message;
 }
 
 async function loadCredits(user){
  const box=document.getElementById("creditsInfo");
- if(!user){box.textContent="Free Credits: Sign in to check";return;}
+
+ if(!user){
+  box.textContent="Free Credits: Sign in to check";
+  return;
+ }
+
  box.textContent="Loading credits...";
+
  try{
   const token=await user.getIdToken();
-  const response=await fetch(WORKER_URL+"/api/credits",{headers:{"Authorization":"Bearer "+token}});
+  const response=await fetch(WORKER_URL+"/api/credits",{
+   headers:{"Authorization":"Bearer "+token}
+  });
   const data=await response.json();
-  if(!response.ok||!data.success)throw new Error(data.error||"Credits could not load.");
+
+  if(!response.ok||!data.success){
+   throw new Error(data.error||"Credits could not load.");
+  }
+
   box.textContent="Free Credits: "+data.credits;
  }catch(error){
   console.error("Credits error:",error);
@@ -164,6 +234,7 @@ async function loadCredits(user){
  }
 }
 
+/* VIDEO HISTORY WITH IN-PAGE VIDEO PREVIEW */
 async function loadHistory(user){
  const status=document.getElementById("historyStatus");
  const list=document.getElementById("historyList");
@@ -178,9 +249,11 @@ async function loadHistory(user){
 
  try{
   const token=await user.getIdToken();
+
   const response=await fetch(WORKER_URL+"/api/history",{
    headers:{"Authorization":"Bearer "+token}
   });
+
   const data=await response.json();
 
   if(!response.ok||!data.success){
@@ -206,22 +279,30 @@ async function loadHistory(user){
    const date=document.createElement("small");
    date.textContent=item.created_at?"Created: "+item.created_at:"";
 
+   const video=document.createElement("video");
+   video.controls=true;
+   video.playsInline=true;
+   video.preload="metadata";
+   video.src=item.video_url||"";
+   video.setAttribute("aria-label","Video history preview");
+
    const open=document.createElement("a");
-   open.href=item.video_url;
+   open.href=item.video_url||"#";
    open.target="_blank";
    open.rel="noopener";
    open.textContent="↗ Open video";
 
    const download=document.createElement("a");
-   download.href=item.video_url;
+   download.href=item.video_url||"#";
    download.target="_blank";
    download.rel="noopener";
    download.download="js-ai-video.mp4";
    download.textContent="↓ Download";
 
-   card.append(prompt,date,document.createElement("br"),open,download);
+   card.append(prompt,date,video,open,download);
    list.appendChild(card);
   }
+
  }catch(error){
   console.error("History error:",error);
   status.textContent="History error: "+error.message;
@@ -232,7 +313,9 @@ function findVideoUrl(data){
  if(!data)return null;
 
  if(typeof data==="string"){
-  if(data.startsWith("http://")||data.startsWith("https://")||data.startsWith("/api/video"))return data;
+  if(data.startsWith("http://")||data.startsWith("https://")||data.startsWith("/api/video")){
+   return data;
+  }
   return null;
  }
 
@@ -251,6 +334,7 @@ function findVideoUrl(data){
    }
   }
  }
+
  return null;
 }
 
@@ -361,6 +445,7 @@ document.getElementById("refreshHistoryBtn").addEventListener("click",()=>{
 
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+
 import {
  getAuth,
  GoogleAuthProvider,
@@ -405,6 +490,7 @@ async function saveUserProfile(user){
 
  try{
   const snapshot=await getDoc(userRef);
+
   const profile={
    email:user.email||"",
    displayName:user.displayName||""
@@ -470,7 +556,6 @@ onAuthStateChanged(auth,async(user)=>{
   logoutBtn.style.display="none";
 
   document.getElementById("creditsInfo").textContent="Free Credits: Sign in to check";
-
   document.getElementById("historyStatus").textContent="Please sign in to view your video history.";
   document.getElementById("historyList").replaceChildren();
  }
@@ -478,3 +563,4 @@ onAuthStateChanged(auth,async(user)=>{
 </script>
 </body>
 </html>
+```
