@@ -49,15 +49,13 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .studio-title{display:flex;align-items:center;gap:10px}
 .studio-title span{font-size:25px;color:#c58aff}
 label{display:block;font-size:13px;color:#ddd;margin:17px 0 7px}
-textarea,select,input[type=file]{width:100%;padding:14px;border-radius:11px;border:1px solid #65528f;background:#090d1d;color:white;font-size:14px}
+textarea,select{width:100%;padding:14px;border-radius:11px;border:1px solid #65528f;background:#090d1d;color:white;font-size:14px}
 textarea{min-height:125px;resize:vertical}
 .controls{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .generate{font-size:16px;padding:17px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
-.tab{flex:1;min-width:130px;padding:13px;border:1px solid #7451c9;border-radius:11px;text-align:center;color:#ddd;background:#100e22;font-size:13px;cursor:pointer}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.tab{cursor:pointer;user-select:none}.upload-box{border:1px dashed #8c70c9;border-radius:12px;background:#090d1d;padding:15px;margin-top:12px}.upload-box input{width:100%;color:#ddd}.image-preview{display:none;width:100%;max-height:260px;object-fit:contain;border-radius:10px;margin-top:12px;background:#000}
+.tab{flex:1;min-width:130px;padding:13px;border:1px solid #7451c9;border-radius:11px;text-align:center;color:#ddd;background:#100e22;font-size:13px}
 .tab.active{background:linear-gradient(100deg,#742bdb,#263fbd);color:white}
-.upload-box{padding:15px;border:1px dashed #9d71ff;border-radius:12px;background:#ffffff08;margin-top:14px}
-.image-preview{display:none;width:100%;max-height:260px;object-fit:contain;border-radius:12px;margin-top:12px;background:#05050b}
 .tools{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .tool{border:1px solid #ffffff25;border-radius:14px;padding:17px;background:#ffffff08;min-height:120px}
 .tool-icon{font-size:25px;margin-bottom:10px}
@@ -137,22 +135,20 @@ footer{border-top:1px solid #7048ff55;text-align:center;padding:22px 12px;color:
  <section class="panel" id="studio">
   <div class="studio-title"><span>✧</span><h2>AI Video Creator</h2></div>
   <p class="small">Bring your next big idea to life.</p>
-
   <div class="tabs">
    <div class="tab active" id="textTab" role="button" tabindex="0">🎬 Text to Video</div>
    <div class="tab" id="imageTab" role="button" tabindex="0">▧ Image to Video</div>
   </div>
-
+  <div id="imageUploadPanel" style="display:none">
+   <label for="imageFile">Choose your image (JPG, PNG or WEBP · max 8 MB)</label>
+   <div class="upload-box">
+    <input id="imageFile" type="file" accept="image/jpeg,image/png,image/webp">
+    <img id="imagePreview" class="image-preview" alt="Selected image preview">
+    <p class="small">The selected image will be used as both the first and last video frame.</p>
+   </div>
+  </div>
   <label for="prompt">Your video prompt</label>
   <textarea id="prompt" placeholder="Describe your video idea..."></textarea>
-
-  <div id="imageUploadPanel" class="upload-box" style="display:none">
-   <label for="imageFile">Choose your image (JPG, PNG or WEBP)</label>
-   <input id="imageFile" type="file" accept="image/jpeg,image/png,image/webp">
-   <p class="small">Maximum image size: 8 MB. Your selected image will be used as the first and last frame.</p>
-   <img id="imagePreview" class="image-preview" alt="Selected image preview">
-  </div>
-
   <div class="controls">
    <div>
     <label for="ratio">Video format</label>
@@ -171,7 +167,6 @@ footer{border-top:1px solid #7048ff55;text-align:center;padding:22px 12px;color:
     </select>
    </div>
   </div>
-
   <button class="generate" id="generateBtn">✦ Generate Video</button>
   <div id="status">● Ready. Enter your prompt to begin.</div>
  </section>
@@ -213,61 +208,10 @@ footer{border-top:1px solid #7048ff55;text-align:center;padding:22px 12px;color:
 
 <script>
 const WORKER_URL="https://js-ai-video-studio-api.tiktoktest705.workers.dev";
-let studioMode="text";
 
 function showStatus(message){
  document.getElementById("status").textContent=message;
 }
-
-function setStudioMode(mode){
- studioMode=mode;
- const textTab=document.getElementById("textTab");
- const imageTab=document.getElementById("imageTab");
- const uploadPanel=document.getElementById("imageUploadPanel");
-
- textTab.classList.toggle("active",mode==="text");
- imageTab.classList.toggle("active",mode==="image");
- uploadPanel.style.display=mode==="image"?"block":"none";
-
- document.getElementById("generateBtn").textContent=
-  mode==="image"?"▧ Generate Image Video":"✦ Generate Video";
-
- showStatus(mode==="image"
-  ?"Choose an image and describe its movement."
-  :"Ready. Enter your prompt to begin.");
-}
-
-document.getElementById("textTab").addEventListener("click",()=>setStudioMode("text"));
-document.getElementById("imageTab").addEventListener("click",()=>setStudioMode("image"));
-
-document.getElementById("imageFile").addEventListener("change",function(){
- const file=this.files&&this.files[0];
- const preview=document.getElementById("imagePreview");
-
- if(!file){
-  preview.style.display="none";
-  preview.removeAttribute("src");
-  return;
- }
-
- if(!["image/jpeg","image/png","image/webp"].includes(file.type)){
-  showStatus("Please choose a JPG, PNG or WEBP image.");
-  this.value="";
-  preview.style.display="none";
-  return;
- }
-
- if(file.size>8*1024*1024){
-  showStatus("Image is too large. Maximum size is 8 MB.");
-  this.value="";
-  preview.style.display="none";
-  return;
- }
-
- preview.src=URL.createObjectURL(file);
- preview.style.display="block";
- showStatus("Image selected. Enter your prompt and generate.");
-});
 
 async function loadCredits(user){
  const box=document.getElementById("creditsInfo");
@@ -297,8 +241,7 @@ async function loadCredits(user){
  }
 }
 
-/* VIDEO HISTORY */
-
+/* VIDEO HISTORY WITH IN-PAGE VIDEO PREVIEW */
 async function loadHistory(user){
  const status=document.getElementById("historyStatus");
  const list=document.getElementById("historyList");
@@ -313,9 +256,11 @@ async function loadHistory(user){
 
  try{
   const token=await user.getIdToken();
+
   const response=await fetch(WORKER_URL+"/api/history",{
    headers:{"Authorization":"Bearer "+token}
   });
+
   const data=await response.json();
 
   if(!response.ok||!data.success){
@@ -346,6 +291,7 @@ async function loadHistory(user){
    video.playsInline=true;
    video.preload="metadata";
    video.src=item.video_url||"";
+   video.setAttribute("aria-label","Video history preview");
 
    const open=document.createElement("a");
    open.href=item.video_url||"#";
@@ -406,37 +352,19 @@ async function generateVideo(){
  const button=document.getElementById("generateBtn");
  const resultPanel=document.getElementById("resultPanel");
  const player=document.getElementById("videoPlayer");
- const user=window.studioAuth&&window.studioAuth.currentUser;
 
  if(!prompt){
   showStatus("Please enter a video prompt first.");
   return;
  }
 
- if(!user){
+ if(!window.studioAuth||!window.studioAuth.currentUser){
   showStatus("Please sign in with Google first.");
   return;
  }
 
- let imageFile=null;
-
- if(studioMode==="image"){
-  const fileInput=document.getElementById("imageFile");
-  imageFile=fileInput.files&&fileInput.files[0];
-
-  if(!imageFile){
-   showStatus("Please choose an image first.");
-   return;
-  }
-
-  if(imageFile.size>8*1024*1024){
-   showStatus("Image is too large. Maximum size is 8 MB.");
-   return;
-  }
- }
-
  button.disabled=true;
- button.textContent=studioMode==="image"?"Generating Image Video...":"Generating...";
+ button.textContent="Generating...";
  resultPanel.style.display="none";
  player.pause();
  player.removeAttribute("src");
@@ -445,35 +373,21 @@ async function generateVideo(){
  showStatus("Your AI video is being generated. Please wait...");
 
  try{
+  const user=window.studioAuth.currentUser;
   const token=await user.getIdToken();
-  let response;
 
-  if(studioMode==="image"){
-   const form=new FormData();
-   form.append("image",imageFile);
-   form.append("prompt",prompt);
-   form.append("aspect_ratio",ratio);
-   form.append("duration",String(duration));
-
-   response=await fetch(WORKER_URL+"/api/img-to-video",{
-    method:"POST",
-    headers:{"Authorization":"Bearer "+token},
-    body:form
-   });
-  }else{
-   response=await fetch(WORKER_URL+"/api/generate",{
-    method:"POST",
-    headers:{
-     "Content-Type":"application/json",
-     "Authorization":"Bearer "+token
-    },
-    body:JSON.stringify({
-     prompt:prompt,
-     aspect_ratio:ratio,
-     duration:duration
-    })
-   });
-  }
+  const response=await fetch(WORKER_URL+"/api/generate",{
+   method:"POST",
+   headers:{
+    "Content-Type":"application/json",
+    "Authorization":"Bearer "+token
+   },
+   body:JSON.stringify({
+    prompt:prompt,
+    aspect_ratio:ratio,
+    duration:duration
+   })
+  });
 
   const responseText=await response.text();
   let data;
@@ -485,7 +399,7 @@ async function generateVideo(){
   }
 
   if(!response.ok||data.success===false){
-   throw new Error(data.details||data.error||data.message||"Video generation failed.");
+   throw new Error(data.error||data.message||"Video generation failed.");
   }
 
   const foundUrl=findVideoUrl(data);
@@ -516,16 +430,118 @@ async function generateVideo(){
   await loadHistory(user);
 
  }catch(error){
-  console.error("Generation error:",error);
   showStatus("Error: "+error.message);
-  await loadCredits(user);
+
+  if(window.studioAuth&&window.studioAuth.currentUser){
+   await loadCredits(window.studioAuth.currentUser);
+  }
+
  }finally{
   button.disabled=false;
-  button.textContent=studioMode==="image"?"▧ Generate Image Video":"✦ Generate Video";
+  button.textContent=studioMode==="image"?"✦ Generate Video from Image":"✦ Generate Video";
  }
 }
 
-document.getElementById("generateBtn").addEventListener("click",generateVideo);
+let studioMode="text";
+
+function setStudioMode(mode){
+ studioMode=mode;
+ const textTab=document.getElementById("textTab");
+ const imageTab=document.getElementById("imageTab");
+ const uploadPanel=document.getElementById("imageUploadPanel");
+ textTab.classList.toggle("active",mode==="text");
+ imageTab.classList.toggle("active",mode==="image");
+ uploadPanel.style.display=mode==="image"?"block":"none";
+ document.getElementById("generateBtn").textContent=mode==="image"?"✦ Generate Video from Image":"✦ Generate Video";
+ showStatus(mode==="image"?"Choose an image and describe the motion you want.":"● Ready. Enter your prompt to begin.");
+}
+
+document.getElementById("textTab").addEventListener("click",()=>setStudioMode("text"));
+document.getElementById("imageTab").addEventListener("click",()=>setStudioMode("image"));
+document.getElementById("imageFile").addEventListener("change",event=>{
+ const file=event.target.files&&event.target.files[0];
+ const preview=document.getElementById("imagePreview");
+ if(!file){preview.style.display="none";preview.removeAttribute("src");return;}
+ if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>8*1024*1024){
+  event.target.value="";
+  preview.style.display="none";
+  showStatus("Please choose JPG, PNG or WEBP under 8 MB.");
+  return;
+ }
+ preview.src=URL.createObjectURL(file);
+ preview.style.display="block";
+ showStatus("Image selected. Add a prompt and generate when ready.");
+});
+
+async function generateImageVideo(){
+ const prompt=document.getElementById("prompt").value.trim();
+ const image=document.getElementById("imageFile").files[0];
+ const ratio=document.getElementById("ratio").value;
+ const duration=Number(document.getElementById("duration").value);
+ const button=document.getElementById("generateBtn");
+ const resultPanel=document.getElementById("resultPanel");
+ const player=document.getElementById("videoPlayer");
+
+ if(!image){showStatus("Please choose an image first.");return;}
+ if(!prompt){showStatus("Please enter a video prompt first.");return;}
+ if(!window.studioAuth||!window.studioAuth.currentUser){showStatus("Please sign in with Google first.");return;}
+
+ button.disabled=true;
+ button.textContent="Uploading image and generating...";
+ resultPanel.style.display="none";
+ player.pause();
+ player.removeAttribute("src");
+ player.load();
+ showStatus("Uploading your image and generating your video. Please wait...");
+
+ try{
+  const user=window.studioAuth.currentUser;
+  const token=await user.getIdToken();
+  const form=new FormData();
+  form.append("image",image,image.name);
+  form.append("prompt",prompt);
+  form.append("aspect_ratio",ratio);
+  form.append("duration",String(duration));
+
+  const response=await fetch(WORKER_URL+"/api/img-to-video",{
+   method:"POST",
+   headers:{"Authorization":"Bearer "+token},
+   body:form
+  });
+  const responseText=await response.text();
+  let data;
+  try{data=JSON.parse(responseText);}
+  catch{throw new Error("Server returned an unreadable response.");}
+  if(!response.ok||data.success===false)throw new Error(data.error||data.details||"Image-to-video generation failed.");
+
+  const foundUrl=findVideoUrl(data);
+  if(!foundUrl)throw new Error("Video link was not found.");
+  const videoUrl=new URL(foundUrl,WORKER_URL).href;
+  player.src=videoUrl;
+  player.load();
+  document.getElementById("downloadBtn").href=videoUrl;
+  document.getElementById("openBtn").href=videoUrl;
+  resultPanel.style.display="block";
+
+  if(typeof data.credits==="number")document.getElementById("creditsInfo").textContent="Free Credits: "+data.credits;
+  else await loadCredits(user);
+
+  showStatus("Success! Your image-to-video result is ready.");
+  resultPanel.scrollIntoView({behavior:"smooth"});
+  await loadHistory(user);
+ }catch(error){
+  showStatus("Error: "+error.message);
+  if(window.studioAuth&&window.studioAuth.currentUser)await loadCredits(window.studioAuth.currentUser);
+ }finally{
+  button.disabled=false;
+  button.textContent="✦ Generate Video from Image";
+ }
+}
+
+document.getElementById("generateBtn").addEventListener("click",()=>{
+ if(studioMode==="image")generateImageVideo();
+ else generateVideo();
+});
 
 document.getElementById("refreshHistoryBtn").addEventListener("click",()=>{
  const user=window.studioAuth&&window.studioAuth.currentUser;
@@ -539,7 +555,8 @@ import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-
 import {
  getAuth,
  GoogleAuthProvider,
- signInWithPopup,
+ signInWithRedirect,
+ getRedirectResult,
  signOut,
  onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
@@ -580,6 +597,7 @@ async function saveUserProfile(user){
 
  try{
   const snapshot=await getDoc(userRef);
+
   const profile={
    email:user.email||"",
    displayName:user.displayName||""
@@ -595,6 +613,7 @@ async function saveUserProfile(user){
   }
 
   profileStatus.textContent="Your account profile is saved.";
+
  }catch(error){
   console.error(error);
   profileStatus.textContent="Profile save error: "+error.message;
@@ -603,16 +622,24 @@ async function saveUserProfile(user){
 
 googleBtn.addEventListener("click",async()=>{
  googleBtn.disabled=true;
- googleBtn.textContent="Connecting to Google...";
+ googleBtn.textContent="Opening Google sign-in...";
 
  try{
-  await signInWithPopup(auth,provider);
+  await signInWithRedirect(auth,provider);
  }catch(error){
-  userInfo.textContent="Login error: "+error.message;
- }finally{
+  console.error("Google redirect sign-in error:",error);
+  userInfo.textContent="Login error: "+(error.message||"Google sign-in could not start.");
   googleBtn.disabled=false;
   googleBtn.textContent="Continue with Google";
  }
+});
+
+// Complete Google sign-in after the browser returns to this website.
+getRedirectResult(auth).catch(error=>{
+ console.error("Google redirect result error:",error);
+ userInfo.textContent="Login error: "+(error.message||"Google sign-in did not complete.");
+ googleBtn.disabled=false;
+ googleBtn.textContent="Continue with Google";
 });
 
 logoutBtn.addEventListener("click",async()=>{
@@ -626,16 +653,20 @@ logoutBtn.addEventListener("click",async()=>{
 onAuthStateChanged(auth,async(user)=>{
  if(user){
   userInfo.textContent="Welcome, "+(user.displayName||"User")+" | "+user.email;
+
   googleBtn.style.display="none";
   logoutBtn.style.display="block";
+
   profileStatus.textContent="Saving your account profile...";
 
   await saveUserProfile(user);
   await loadCredits(user);
   await loadHistory(user);
+
  }else{
   userInfo.textContent="You are not signed in.";
   profileStatus.textContent="Please sign in to save your profile.";
+
   googleBtn.style.display="block";
   logoutBtn.style.display="none";
 
