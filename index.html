@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,13 +6,30 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080612">
 <title>JS AI Video Studio by Johnson</title>
+
 <style>
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;color:#fff;font-family:Arial,sans-serif;background:radial-gradient(ellipse at 10% 10%,#32105c88,transparent 35%),radial-gradient(ellipse at 90% 35%,#082d6780,transparent 35%),#080612;min-height:100vh}
-header{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:15px 5%;background:#080612ef;border-bottom:1px solid #7048ff88;position:relative;z-index:2;flex-wrap:wrap}
+body{
+ margin:0;color:#fff;font-family:Arial,sans-serif;
+ background:radial-gradient(ellipse at 10% 10%,#32105c88,transparent 35%),radial-gradient(ellipse at 90% 35%,#082d6780,transparent 35%),#080612;
+ min-height:100vh
+}
+header{
+ display:flex;align-items:center;justify-content:space-between;
+ gap:15px;padding:15px 5%;background:#080612ef;
+ border-bottom:1px solid #7048ff88;position:relative;
+ z-index:2;flex-wrap:wrap
+}
 .brand{display:flex;align-items:center;gap:12px}
-.logo{width:55px;height:55px;border:2px solid #ffc94a;border-radius:15px;display:grid;place-items:center;color:#ffcf56;font-size:24px;font-weight:900;text-shadow:0 0 15px #ffb700;box-shadow:0 0 18px #ffb70055,inset 0 0 15px #ffb70022;position:relative}
+.logo{
+ width:55px;height:55px;border:2px solid #ffc94a;
+ border-radius:15px;display:grid;place-items:center;
+ color:#ffcf56;font-size:24px;font-weight:900;
+ text-shadow:0 0 15px #ffb700;
+ box-shadow:0 0 18px #ffb70055,inset 0 0 15px #ffb70022;
+ position:relative
+}
 .logo:before{content:"♛";position:absolute;top:-16px;font-size:19px}
 .brand-name{font-size:19px;font-weight:900;line-height:1.3}
 .brand-name span{color:#ffd45c}
@@ -20,61 +38,151 @@ nav{display:flex;gap:18px;flex-wrap:wrap}
 nav a{color:#ddd;text-decoration:none;font-size:13px}
 nav a:hover{color:#ffd45c}
 main{max-width:1200px;margin:auto;padding:20px 15px 45px}
-.hero{text-align:center;padding:55px 15px 40px;border-bottom:1px solid #7048ff55;position:relative;overflow:hidden}
-.hero:before,.hero:after{content:"";position:absolute;width:230px;height:230px;border:1px solid #8b51ff55;border-radius:50%;box-shadow:0 0 40px #803dff44,inset 0 0 40px #803dff33;pointer-events:none}
-.hero:before{left:-140px;top:5px}.hero:after{right:-140px;bottom:-100px}
-.tag{display:inline-block;border:1px solid #9d71ff;border-radius:30px;padding:9px 16px;color:#d7c5ff;background:#7b43ff20;font-size:12px}
+.hero{
+ text-align:center;padding:55px 15px 40px;
+ border-bottom:1px solid #7048ff55;
+ position:relative;overflow:hidden
+}
+.hero:before,.hero:after{
+ content:"";position:absolute;width:230px;height:230px;
+ border:1px solid #8b51ff55;border-radius:50%;
+ box-shadow:0 0 40px #803dff44,inset 0 0 40px #803dff33;
+ pointer-events:none
+}
+.hero:before{left:-140px;top:5px}
+.hero:after{right:-140px;bottom:-100px}
+.tag{
+ display:inline-block;border:1px solid #9d71ff;
+ border-radius:30px;padding:9px 16px;color:#d7c5ff;
+ background:#7b43ff20;font-size:12px
+}
 h1{font-size:clamp(36px,7vw,68px);margin:22px 0 12px;line-height:1.08}
-.gold{background:linear-gradient(90deg,#fff0a6,#ffbf32,#fff0a6);-webkit-background-clip:text;background-clip:text;color:transparent}
-.purple{background:linear-gradient(90deg,#d9a6ff,#6e9cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gold{
+ background:linear-gradient(90deg,#fff0a6,#ffbf32,#fff0a6);
+ -webkit-background-clip:text;background-clip:text;color:transparent
+}
+.purple{
+ background:linear-gradient(90deg,#d9a6ff,#6e9cff);
+ -webkit-background-clip:text;background-clip:text;color:transparent
+}
 .hero p{color:#c1bad5;line-height:1.7;max-width:650px;margin:auto}
 .hero-points{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:22px}
-.hero-points span{border:1px solid #ffffff25;background:#ffffff0b;border-radius:30px;padding:10px 14px;font-size:12px;color:#e5dcff}
+.hero-points span{
+ border:1px solid #ffffff25;background:#ffffff0b;
+ border-radius:30px;padding:10px 14px;font-size:12px;color:#e5dcff
+}
 .layout{display:grid;grid-template-columns:245px minmax(0,1fr);gap:18px;margin-top:22px}
-.panel{background:linear-gradient(145deg,#19132d,#101426);border:1px solid #8056ff88;border-radius:18px;padding:20px;box-shadow:0 10px 35px #0005;margin-bottom:16px}
+.panel{
+ background:linear-gradient(145deg,#19132d,#101426);
+ border:1px solid #8056ff88;border-radius:18px;padding:20px;
+ box-shadow:0 10px 35px #0005;margin-bottom:16px
+}
 .panel h2{font-size:19px;margin:0 0 13px}
 .small{font-size:13px;color:#aaa9c2;line-height:1.7}
 .account{text-align:center}
-.account-icon{width:72px;height:72px;border-radius:50%;margin:15px auto;display:grid;place-items:center;border:2px solid #ffcf56;color:#ffcf56;font-size:32px;box-shadow:0 0 20px #ffbd4b55}
-#userInfo,#profileStatus,#status{background:#090b19;border:1px solid #ffffff1c;border-radius:10px;padding:12px;margin-top:12px;color:#d7caff;font-size:13px;overflow-wrap:anywhere;white-space:pre-wrap;line-height:1.5}
-#creditsInfo{background:#17132b;border:1px solid #ffcf56;border-radius:10px;padding:13px;margin-top:12px;color:#ffd45c;font-weight:bold;font-size:15px;box-shadow:0 0 15px #ffb82e22}
-button{width:100%;padding:14px 16px;border:0;border-radius:11px;margin-top:13px;font-size:14px;font-weight:bold;color:white;cursor:pointer;background:linear-gradient(100deg,#923dff,#356eff);box-shadow:0 0 18px #713bff44}
+.account-icon{
+ width:72px;height:72px;border-radius:50%;margin:15px auto;
+ display:grid;place-items:center;border:2px solid #ffcf56;
+ color:#ffcf56;font-size:32px;box-shadow:0 0 20px #ffbd4b55
+}
+#userInfo,#profileStatus,#status{
+ background:#090b19;border:1px solid #ffffff1c;
+ border-radius:10px;padding:12px;margin-top:12px;
+ color:#d7caff;font-size:13px;overflow-wrap:anywhere;
+ white-space:pre-wrap;line-height:1.5
+}
+#creditsInfo{
+ background:#17132b;border:1px solid #ffcf56;
+ border-radius:10px;padding:13px;margin-top:12px;
+ color:#ffd45c;font-weight:bold;font-size:15px;
+ box-shadow:0 0 15px #ffb82e22
+}
+button{
+ width:100%;padding:14px 16px;border:0;border-radius:11px;
+ margin-top:13px;font-size:14px;font-weight:bold;color:white;
+ cursor:pointer;background:linear-gradient(100deg,#923dff,#356eff);
+ box-shadow:0 0 18px #713bff44
+}
 button:disabled{opacity:.55;cursor:not-allowed}
 #googleBtn{background:#fff;color:#222;box-shadow:none}
 #logoutBtn{background:#30234a}
-.gold-button{background:linear-gradient(100deg,#ffe17a,#ffae19);color:#251600;box-shadow:0 0 20px #ffb82e55}
+.gold-button{background:linear-gradient(100deg,#ffe17a,#ffae19);color:#251600}
 .premium{border:1px solid #ffcf56;box-shadow:0 0 20px #ffb82e22}
 .premium h2{color:#ffd45c}
 .premium li{font-size:13px;color:#ddd;margin:12px 0}
 .studio-title{display:flex;align-items:center;gap:10px}
 .studio-title span{font-size:25px;color:#c58aff}
 label{display:block;font-size:13px;color:#ddd;margin:17px 0 7px}
-textarea,select{width:100%;padding:14px;border-radius:11px;border:1px solid #65528f;background:#090d1d;color:white;font-size:14px}
+textarea,select{
+ width:100%;padding:14px;border-radius:11px;
+ border:1px solid #65528f;background:#090d1d;color:white;font-size:14px
+}
 textarea{min-height:125px;resize:vertical}
 .controls{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .generate{font-size:16px;padding:17px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.tab{cursor:pointer;user-select:none}.upload-box{border:1px dashed #8c70c9;border-radius:12px;background:#090d1d;padding:15px;margin-top:12px}.upload-box input{width:100%;color:#ddd}.image-preview{display:none;width:100%;max-height:260px;object-fit:contain;border-radius:10px;margin-top:12px;background:#000}
-.tab{flex:1;min-width:130px;padding:13px;border:1px solid #7451c9;border-radius:11px;text-align:center;color:#ddd;background:#100e22;font-size:13px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.upload-box{
+ border:1px dashed #8c70c9;border-radius:12px;
+ background:#090d1d;padding:15px;margin-top:12px
+}
+.upload-box input{width:100%;color:#ddd}
+.image-preview{
+ display:none;width:100%;max-height:260px;object-fit:contain;
+ border-radius:10px;margin-top:12px;background:#000
+}
+.tab{
+ flex:1;min-width:130px;padding:13px;border:1px solid #7451c9;
+ border-radius:11px;text-align:center;color:#ddd;
+ background:#100e22;font-size:13px;cursor:pointer
+}
 .tab.active{background:linear-gradient(100deg,#742bdb,#263fbd);color:white}
 .tools{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.tool{border:1px solid #ffffff25;border-radius:14px;padding:17px;background:#ffffff08;min-height:120px}
+.tool{
+ border:1px solid #ffffff25;border-radius:14px;
+ padding:17px;background:#ffffff08;min-height:120px
+}
 .tool-icon{font-size:25px;margin-bottom:10px}
 .tool h3{font-size:14px;margin:5px 0}
 .tool p{font-size:12px;color:#aaa9c2;line-height:1.5;margin:5px 0}
 .tool small{color:#c6a1ff}
 video{width:100%;max-height:430px;background:#000;border-radius:12px;margin-top:12px}
 .actions{display:flex;gap:10px;flex-wrap:wrap}
-.actions a{flex:1;min-width:120px;text-align:center;padding:13px;border-radius:10px;margin-top:12px;background:#30234a;color:white;text-decoration:none;font-weight:bold}
-.history-item{border:1px solid #ffffff24;background:#ffffff08;border-radius:12px;padding:14px;margin-top:12px}
+.actions a{
+ flex:1;min-width:120px;text-align:center;padding:13px;
+ border-radius:10px;margin-top:12px;background:#30234a;
+ color:white;text-decoration:none;font-weight:bold
+}
+.history-item{
+ border:1px solid #ffffff24;background:#ffffff08;
+ border-radius:12px;padding:14px;margin-top:12px
+}
 .history-item p{color:#ddd;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
 .history-item small{color:#aaa9c2}
-.history-item video{display:block;width:100%;max-height:300px;object-fit:contain;background:#000;border-radius:12px;margin:12px 0}
-.history-item a{display:inline-block;margin:8px 12px 0 0;color:#ffd45c;font-size:13px;font-weight:bold}
+.history-item video{
+ display:block;width:100%;max-height:300px;
+ object-fit:contain;background:#000;border-radius:12px;margin:12px 0
+}
+.history-item a{
+ display:inline-block;margin:8px 12px 0 0;
+ color:#ffd45c;font-size:13px;font-weight:bold
+}
 footer{border-top:1px solid #7048ff55;text-align:center;padding:22px 12px;color:#aaa;font-size:12px}
-@media(max-width:750px){.layout{grid-template-columns:1fr}.tools{grid-template-columns:repeat(2,1fr)}header{padding:13px}nav{gap:12px}}
-@media(max-width:430px){.tools{grid-template-columns:1fr 1fr}.panel{padding:16px}.controls{grid-template-columns:1fr}.brand-name{font-size:16px}nav a{font-size:12px}}
+@media(max-width:750px){
+ .layout{grid-template-columns:1fr}
+ .tools{grid-template-columns:repeat(2,1fr)}
+ header{padding:13px}
+ nav{gap:12px}
+}
+@media(max-width:430px){
+ .tools{grid-template-columns:1fr 1fr}
+ .panel{padding:16px}
+ .controls{grid-template-columns:1fr}
+ .brand-name{font-size:16px}
+ nav a{font-size:12px}
+}
 </style>
 </head>
+
 <body>
 <header>
  <div class="brand">
@@ -111,9 +219,9 @@ footer{border-top:1px solid #7048ff55;text-align:center;padding:22px 12px;color:
  <section class="panel account" id="account">
   <h2>♙ My Account</h2>
   <div class="account-icon">♛</div>
-  <div id="userInfo">You are not signed in.</div>
-  <div id="profileStatus">Please sign in to connect your profile.</div>
-  <div id="creditsInfo">Free Credits: Sign in to check</div>
+  <div id="userInfo">Checking your account...</div>
+  <div id="profileStatus">Connecting to Firebase...</div>
+  <div id="creditsInfo">Free Credits: Checking...</div>
   <button id="googleBtn">Continue with Google</button>
   <button id="logoutBtn" style="display:none">Sign Out</button>
  </section>
@@ -127,7 +235,7 @@ footer{border-top:1px solid #7048ff55;text-align:center;padding:22px 12px;color:
    <li>✓ Priority processing</li>
    <li>✓ More creative tools</li>
   </ul>
-  <button class="gold-button" onclick="alert('Premium membership is not available yet.')">Explore Premium</button>
+  <button class="gold-button" id="premiumBtn">Explore Premium</button>
  </section>
 </aside>
 
@@ -135,10 +243,12 @@ footer{border-top:1px solid #7048ff55;text-align:center;padding:22px 12px;color:
  <section class="panel" id="studio">
   <div class="studio-title"><span>✧</span><h2>AI Video Creator</h2></div>
   <p class="small">Bring your next big idea to life.</p>
+
   <div class="tabs">
    <div class="tab active" id="textTab" role="button" tabindex="0">🎬 Text to Video</div>
    <div class="tab" id="imageTab" role="button" tabindex="0">▧ Image to Video</div>
   </div>
+
   <div id="imageUploadPanel" style="display:none">
    <label for="imageFile">Choose your image (JPG, PNG or WEBP · max 8 MB)</label>
    <div class="upload-box">
@@ -147,8 +257,10 @@ footer{border-top:1px solid #7048ff55;text-align:center;padding:22px 12px;color:
     <p class="small">The selected image will be used as both the first and last video frame.</p>
    </div>
   </div>
+
   <label for="prompt">Your video prompt</label>
   <textarea id="prompt" placeholder="Describe your video idea..."></textarea>
+
   <div class="controls">
    <div>
     <label for="ratio">Video format</label>
@@ -167,6 +279,7 @@ footer{border-top:1px solid #7048ff55;text-align:center;padding:22px 12px;color:
     </select>
    </div>
   </div>
+
   <button class="generate" id="generateBtn">✦ Generate Video</button>
   <div id="status">● Ready. Enter your prompt to begin.</div>
  </section>
@@ -206,15 +319,92 @@ footer{border-top:1px solid #7048ff55;text-align:center;padding:22px 12px;color:
 
 <footer>♛ JS AI Video Studio by Johnson · Create Without Limits</footer>
 
-<script>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+
+import {
+ getAuth,
+ GoogleAuthProvider,
+ signInWithRedirect,
+ getRedirectResult,
+ signOut,
+ onAuthStateChanged,
+ setPersistence,
+ browserLocalPersistence
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+import {
+ getFirestore,
+ doc,
+ getDoc,
+ setDoc,
+ updateDoc,
+ serverTimestamp
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+/* FIREBASE CONFIGURATION */
+const firebaseConfig={
+ apiKey:"AIzaSyDQboa87yl_cJN4Nm8CaYcKWa94F-EVbyE",
+ authDomain:"js-ai-video-studio.firebaseapp.com",
+ projectId:"js-ai-video-studio",
+ storageBucket:"js-ai-video-studio.firebasestorage.app",
+ messagingSenderId:"556538555236",
+ appId:"1:556538555236:web:9098d28c8262c23a44e871",
+ measurementId:"G-31TQ17L17Q"
+};
+
 const WORKER_URL="https://js-ai-video-studio-api.tiktoktest705.workers.dev";
 
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+const provider=new GoogleAuthProvider();
+
+provider.setCustomParameters({prompt:"select_account"});
+
+window.studioAuth=auth;
+
+const $=id=>document.getElementById(id);
+
+let studioMode="text";
+let authReady=false;
+
 function showStatus(message){
- document.getElementById("status").textContent=message;
+ $("status").textContent=message;
 }
 
+/* PROFILE SAVING */
+async function saveUserProfile(user){
+ const userRef=doc(db,"users",user.uid);
+
+ try{
+  const snapshot=await getDoc(userRef);
+
+  const profile={
+   email:user.email||"",
+   displayName:user.displayName||""
+  };
+
+  if(snapshot.exists()){
+   await updateDoc(userRef,profile);
+  }else{
+   await setDoc(userRef,{
+    ...profile,
+    createdAt:serverTimestamp()
+   });
+  }
+
+  $("profileStatus").textContent="Your account profile is saved.";
+
+ }catch(error){
+  console.error("Profile save error:",error);
+  $("profileStatus").textContent="Profile save error: "+error.message;
+ }
+}
+
+/* CREDITS */
 async function loadCredits(user){
- const box=document.getElementById("creditsInfo");
+ const box=$("creditsInfo");
 
  if(!user){
   box.textContent="Free Credits: Sign in to check";
@@ -225,9 +415,11 @@ async function loadCredits(user){
 
  try{
   const token=await user.getIdToken();
+
   const response=await fetch(WORKER_URL+"/api/credits",{
    headers:{"Authorization":"Bearer "+token}
   });
+
   const data=await response.json();
 
   if(!response.ok||!data.success){
@@ -235,16 +427,18 @@ async function loadCredits(user){
   }
 
   box.textContent="Free Credits: "+data.credits;
+
  }catch(error){
   console.error("Credits error:",error);
   box.textContent="Credits unavailable. Please refresh.";
  }
 }
 
-/* VIDEO HISTORY WITH IN-PAGE VIDEO PREVIEW */
+/* VIDEO HISTORY */
 async function loadHistory(user){
- const status=document.getElementById("historyStatus");
- const list=document.getElementById("historyList");
+ const status=$("historyStatus");
+ const list=$("historyList");
+
  list.replaceChildren();
 
  if(!user){
@@ -316,11 +510,14 @@ async function loadHistory(user){
  }
 }
 
+/* FIND VIDEO URL IN SERVER RESPONSE */
 function findVideoUrl(data){
  if(!data)return null;
 
  if(typeof data==="string"){
-  if(data.startsWith("http://")||data.startsWith("https://")||data.startsWith("/api/video")){
+  if(data.startsWith("http://")||
+     data.startsWith("https://")||
+     data.startsWith("/api/video")){
    return data;
   }
   return null;
@@ -345,20 +542,53 @@ function findVideoUrl(data){
  return null;
 }
 
+/* DISPLAY GENERATED VIDEO */
+async function displayVideo(data,user){
+ const foundUrl=findVideoUrl(data);
+
+ if(!foundUrl){
+  throw new Error("Video link was not found.");
+ }
+
+ const videoUrl=new URL(foundUrl,WORKER_URL).href;
+
+ const player=$("videoPlayer");
+ player.src=videoUrl;
+ player.load();
+
+ $("downloadBtn").href=videoUrl;
+ $("openBtn").href=videoUrl;
+ $("resultPanel").style.display="block";
+
+ if(typeof data.credits==="number"){
+  $("creditsInfo").textContent="Free Credits: "+data.credits;
+ }else{
+  await loadCredits(user);
+ }
+
+ showStatus("Success! Your video is ready.");
+ $("resultPanel").scrollIntoView({behavior:"smooth"});
+
+ await loadHistory(user);
+}
+
+/* TEXT TO VIDEO */
 async function generateVideo(){
- const prompt=document.getElementById("prompt").value.trim();
- const ratio=document.getElementById("ratio").value;
- const duration=Number(document.getElementById("duration").value);
- const button=document.getElementById("generateBtn");
- const resultPanel=document.getElementById("resultPanel");
- const player=document.getElementById("videoPlayer");
+ const prompt=$("prompt").value.trim();
+ const ratio=$("ratio").value;
+ const duration=Number($("duration").value);
+ const button=$("generateBtn");
+ const resultPanel=$("resultPanel");
+ const player=$("videoPlayer");
 
  if(!prompt){
   showStatus("Please enter a video prompt first.");
   return;
  }
 
- if(!window.studioAuth||!window.studioAuth.currentUser){
+ const user=auth.currentUser;
+
+ if(!user){
   showStatus("Please sign in with Google first.");
   return;
  }
@@ -373,7 +603,6 @@ async function generateVideo(){
  showStatus("Your AI video is being generated. Please wait...");
 
  try{
-  const user=window.studioAuth.currentUser;
   const token=await user.getIdToken();
 
   const response=await fetch(WORKER_URL+"/api/generate",{
@@ -402,89 +631,50 @@ async function generateVideo(){
    throw new Error(data.error||data.message||"Video generation failed.");
   }
 
-  const foundUrl=findVideoUrl(data);
-
-  if(!foundUrl){
-   throw new Error("Video link was not found.");
-  }
-
-  const videoUrl=new URL(foundUrl,WORKER_URL).href;
-
-  player.src=videoUrl;
-  player.load();
-
-  document.getElementById("downloadBtn").href=videoUrl;
-  document.getElementById("openBtn").href=videoUrl;
-
-  resultPanel.style.display="block";
-
-  if(typeof data.credits==="number"){
-   document.getElementById("creditsInfo").textContent="Free Credits: "+data.credits;
-  }else{
-   await loadCredits(user);
-  }
-
-  showStatus("Success! Your video is ready.");
-  resultPanel.scrollIntoView({behavior:"smooth"});
-
-  await loadHistory(user);
+  await displayVideo(data,user);
 
  }catch(error){
+  console.error("Text video error:",error);
   showStatus("Error: "+error.message);
 
-  if(window.studioAuth&&window.studioAuth.currentUser){
-   await loadCredits(window.studioAuth.currentUser);
+  if(auth.currentUser){
+   await loadCredits(auth.currentUser);
   }
 
  }finally{
   button.disabled=false;
-  button.textContent=studioMode==="image"?"✦ Generate Video from Image":"✦ Generate Video";
+  button.textContent=studioMode==="image"
+   ?"✦ Generate Video from Image"
+   :"✦ Generate Video";
  }
 }
 
-let studioMode="text";
+/* IMAGE TO VIDEO */
+async function generateImageVideo(){
+ const prompt=$("prompt").value.trim();
+ const image=$("imageFile").files[0];
+ const ratio=$("ratio").value;
+ const duration=Number($("duration").value);
+ const button=$("generateBtn");
+ const resultPanel=$("resultPanel");
+ const player=$("videoPlayer");
 
-function setStudioMode(mode){
- studioMode=mode;
- const textTab=document.getElementById("textTab");
- const imageTab=document.getElementById("imageTab");
- const uploadPanel=document.getElementById("imageUploadPanel");
- textTab.classList.toggle("active",mode==="text");
- imageTab.classList.toggle("active",mode==="image");
- uploadPanel.style.display=mode==="image"?"block":"none";
- document.getElementById("generateBtn").textContent=mode==="image"?"✦ Generate Video from Image":"✦ Generate Video";
- showStatus(mode==="image"?"Choose an image and describe the motion you want.":"● Ready. Enter your prompt to begin.");
-}
-
-document.getElementById("textTab").addEventListener("click",()=>setStudioMode("text"));
-document.getElementById("imageTab").addEventListener("click",()=>setStudioMode("image"));
-document.getElementById("imageFile").addEventListener("change",event=>{
- const file=event.target.files&&event.target.files[0];
- const preview=document.getElementById("imagePreview");
- if(!file){preview.style.display="none";preview.removeAttribute("src");return;}
- if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>8*1024*1024){
-  event.target.value="";
-  preview.style.display="none";
-  showStatus("Please choose JPG, PNG or WEBP under 8 MB.");
+ if(!image){
+  showStatus("Please choose an image first.");
   return;
  }
- preview.src=URL.createObjectURL(file);
- preview.style.display="block";
- showStatus("Image selected. Add a prompt and generate when ready.");
-});
 
-async function generateImageVideo(){
- const prompt=document.getElementById("prompt").value.trim();
- const image=document.getElementById("imageFile").files[0];
- const ratio=document.getElementById("ratio").value;
- const duration=Number(document.getElementById("duration").value);
- const button=document.getElementById("generateBtn");
- const resultPanel=document.getElementById("resultPanel");
- const player=document.getElementById("videoPlayer");
+ if(!prompt){
+  showStatus("Please enter a video prompt first.");
+  return;
+ }
 
- if(!image){showStatus("Please choose an image first.");return;}
- if(!prompt){showStatus("Please enter a video prompt first.");return;}
- if(!window.studioAuth||!window.studioAuth.currentUser){showStatus("Please sign in with Google first.");return;}
+ const user=auth.currentUser;
+
+ if(!user){
+  showStatus("Please sign in with Google first.");
+  return;
+ }
 
  button.disabled=true;
  button.textContent="Uploading image and generating...";
@@ -492,11 +682,12 @@ async function generateImageVideo(){
  player.pause();
  player.removeAttribute("src");
  player.load();
+
  showStatus("Uploading your image and generating your video. Please wait...");
 
  try{
-  const user=window.studioAuth.currentUser;
   const token=await user.getIdToken();
+
   const form=new FormData();
   form.append("image",image,image.name);
   form.append("prompt",prompt);
@@ -508,173 +699,206 @@ async function generateImageVideo(){
    headers:{"Authorization":"Bearer "+token},
    body:form
   });
+
   const responseText=await response.text();
   let data;
-  try{data=JSON.parse(responseText);}
-  catch{throw new Error("Server returned an unreadable response.");}
-  if(!response.ok||data.success===false)throw new Error(data.error||data.details||"Image-to-video generation failed.");
 
-  const foundUrl=findVideoUrl(data);
-  if(!foundUrl)throw new Error("Video link was not found.");
-  const videoUrl=new URL(foundUrl,WORKER_URL).href;
-  player.src=videoUrl;
-  player.load();
-  document.getElementById("downloadBtn").href=videoUrl;
-  document.getElementById("openBtn").href=videoUrl;
-  resultPanel.style.display="block";
+  try{
+   data=JSON.parse(responseText);
+  }catch{
+   throw new Error("Server returned an unreadable response.");
+  }
 
-  if(typeof data.credits==="number")document.getElementById("creditsInfo").textContent="Free Credits: "+data.credits;
-  else await loadCredits(user);
+  if(!response.ok||data.success===false){
+   throw new Error(data.error||data.details||"Image-to-video generation failed.");
+  }
 
-  showStatus("Success! Your image-to-video result is ready.");
-  resultPanel.scrollIntoView({behavior:"smooth"});
-  await loadHistory(user);
+  await displayVideo(data,user);
+
  }catch(error){
+  console.error("Image video error:",error);
   showStatus("Error: "+error.message);
-  if(window.studioAuth&&window.studioAuth.currentUser)await loadCredits(window.studioAuth.currentUser);
+
+  if(auth.currentUser){
+   await loadCredits(auth.currentUser);
+  }
+
  }finally{
   button.disabled=false;
   button.textContent="✦ Generate Video from Image";
  }
 }
 
-document.getElementById("generateBtn").addEventListener("click",()=>{
- if(studioMode==="image")generateImageVideo();
- else generateVideo();
-});
+/* STUDIO TABS */
+function setStudioMode(mode){
+ studioMode=mode;
 
-document.getElementById("refreshHistoryBtn").addEventListener("click",()=>{
- const user=window.studioAuth&&window.studioAuth.currentUser;
- loadHistory(user);
-});
-</script>
+ $("textTab").classList.toggle("active",mode==="text");
+ $("imageTab").classList.toggle("active",mode==="image");
 
-<script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+ $("imageUploadPanel").style.display=mode==="image"?"block":"none";
 
-import {
- getAuth,
- GoogleAuthProvider,
- signInWithRedirect,
- getRedirectResult,
- signOut,
- onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+ $("generateBtn").textContent=mode==="image"
+  ?"✦ Generate Video from Image"
+  :"✦ Generate Video";
 
-import {
- getFirestore,
- doc,
- getDoc,
- setDoc,
- updateDoc,
- serverTimestamp
-} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
-
-const firebaseConfig={
- apiKey:"AIzaSyDQboa87yl_cJN4Nm8CaYcKWa94F-EVbyE",
- authDomain:"js-ai-video-studio.firebaseapp.com",
- projectId:"js-ai-video-studio",
- storageBucket:"js-ai-video-studio.firebasestorage.app",
- messagingSenderId:"556538555236",
- appId:"1:556538555236:web:9098d28c8262c23a44e871",
- measurementId:"G-31TQ17L17Q"
-};
-
-const app=initializeApp(firebaseConfig);
-const auth=getAuth(app);
-const db=getFirestore(app);
-const provider=new GoogleAuthProvider();
-
-window.studioAuth=auth;
-
-const googleBtn=document.getElementById("googleBtn");
-const logoutBtn=document.getElementById("logoutBtn");
-const userInfo=document.getElementById("userInfo");
-const profileStatus=document.getElementById("profileStatus");
-
-async function saveUserProfile(user){
- const userRef=doc(db,"users",user.uid);
-
- try{
-  const snapshot=await getDoc(userRef);
-
-  const profile={
-   email:user.email||"",
-   displayName:user.displayName||""
-  };
-
-  if(snapshot.exists()){
-   await updateDoc(userRef,profile);
-  }else{
-   await setDoc(userRef,{
-    ...profile,
-    createdAt:serverTimestamp()
-   });
-  }
-
-  profileStatus.textContent="Your account profile is saved.";
-
- }catch(error){
-  console.error(error);
-  profileStatus.textContent="Profile save error: "+error.message;
- }
+ showStatus(mode==="image"
+  ?"Choose an image and describe the motion you want."
+  :"● Ready. Enter your prompt to begin.");
 }
 
-googleBtn.addEventListener("click",async()=>{
- googleBtn.disabled=true;
- googleBtn.textContent="Opening Google sign-in...";
+$("textTab").addEventListener("click",()=>setStudioMode("text"));
+$("imageTab").addEventListener("click",()=>setStudioMode("image"));
+
+$("textTab").addEventListener("keydown",event=>{
+ if(event.key==="Enter"||event.key===" "){
+  event.preventDefault();
+  setStudioMode("text");
+ }
+});
+
+$("imageTab").addEventListener("keydown",event=>{
+ if(event.key==="Enter"||event.key===" "){
+  event.preventDefault();
+  setStudioMode("image");
+ }
+});
+
+/* IMAGE PREVIEW */
+$("imageFile").addEventListener("change",event=>{
+ const file=event.target.files&&event.target.files[0];
+ const preview=$("imagePreview");
+
+ if(!file){
+  preview.style.display="none";
+  preview.removeAttribute("src");
+  return;
+ }
+
+ if(!["image/jpeg","image/png","image/webp"].includes(file.type)||
+    file.size>8*1024*1024){
+  event.target.value="";
+  preview.style.display="none";
+  showStatus("Please choose JPG, PNG or WEBP under 8 MB.");
+  return;
+ }
+
+ preview.src=URL.createObjectURL(file);
+ preview.style.display="block";
+ showStatus("Image selected. Add a prompt and generate when ready.");
+});
+
+/* GENERATE BUTTON */
+$("generateBtn").addEventListener("click",()=>{
+ if(studioMode==="image"){
+  generateImageVideo();
+ }else{
+  generateVideo();
+ }
+});
+
+/* REFRESH HISTORY */
+$("refreshHistoryBtn").addEventListener("click",()=>{
+ loadHistory(auth.currentUser);
+});
+
+/* PREMIUM PLACEHOLDER */
+$("premiumBtn").addEventListener("click",()=>{
+ alert("Premium membership is not available yet.");
+});
+
+/* GOOGLE SIGN IN */
+$("googleBtn").addEventListener("click",async()=>{
+ const button=$("googleBtn");
+
+ button.disabled=true;
+ button.textContent="Opening Google sign-in...";
 
  try{
+  await setPersistence(auth,browserLocalPersistence);
   await signInWithRedirect(auth,provider);
  }catch(error){
-  console.error("Google redirect sign-in error:",error);
-  userInfo.textContent="Login error: "+(error.message||"Google sign-in could not start.");
-  googleBtn.disabled=false;
-  googleBtn.textContent="Continue with Google";
+  console.error("Google sign-in error:",error);
+  $("userInfo").textContent="Login error: "+error.code+" - "+error.message;
+  button.disabled=false;
+  button.textContent="Continue with Google";
  }
 });
 
-// Complete Google sign-in after the browser returns to this website.
-getRedirectResult(auth).catch(error=>{
- console.error("Google redirect result error:",error);
- userInfo.textContent="Login error: "+(error.message||"Google sign-in did not complete.");
- googleBtn.disabled=false;
- googleBtn.textContent="Continue with Google";
-});
-
-logoutBtn.addEventListener("click",async()=>{
+/* SIGN OUT */
+$("logoutBtn").addEventListener("click",async()=>{
  try{
   await signOut(auth);
+  $("userInfo").textContent="You are not signed in.";
  }catch(error){
-  userInfo.textContent="Sign out error: "+error.message;
+  console.error("Sign out error:",error);
+  $("userInfo").textContent="Sign out error: "+error.message;
  }
 });
 
+/* AUTH STATE */
 onAuthStateChanged(auth,async(user)=>{
+ authReady=true;
+
  if(user){
-  userInfo.textContent="Welcome, "+(user.displayName||"User")+" | "+user.email;
+  $("userInfo").textContent=
+   "Welcome, "+(user.displayName||"User")+" | "+user.email;
 
-  googleBtn.style.display="none";
-  logoutBtn.style.display="block";
+  $("googleBtn").style.display="none";
+  $("logoutBtn").style.display="block";
 
-  profileStatus.textContent="Saving your account profile...";
+  $("profileStatus").textContent="Saving your account profile...";
 
   await saveUserProfile(user);
   await loadCredits(user);
   await loadHistory(user);
 
  }else{
-  userInfo.textContent="You are not signed in.";
-  profileStatus.textContent="Please sign in to save your profile.";
+  $("userInfo").textContent="You are not signed in.";
+  $("profileStatus").textContent="Please sign in to save your profile.";
 
-  googleBtn.style.display="block";
-  logoutBtn.style.display="none";
+  $("googleBtn").style.display="block";
+  $("googleBtn").disabled=false;
+  $("googleBtn").textContent="Continue with Google";
 
-  document.getElementById("creditsInfo").textContent="Free Credits: Sign in to check";
-  document.getElementById("historyStatus").textContent="Please sign in to view your video history.";
-  document.getElementById("historyList").replaceChildren();
+  $("logoutBtn").style.display="none";
+
+  $("creditsInfo").textContent="Free Credits: Sign in to check";
+  $("historyStatus").textContent="Please sign in to view your video history.";
+  $("historyList").replaceChildren();
  }
 });
+
+/* COMPLETE GOOGLE REDIRECT */
+async function initializeLogin(){
+ try{
+  $("userInfo").textContent="Checking Google sign-in...";
+
+  await setPersistence(auth,browserLocalPersistence);
+
+  const result=await getRedirectResult(auth);
+
+  if(result&&result.user){
+   console.log("Google redirect completed:",result.user.email);
+   $("userInfo").textContent="Google sign-in successful. Loading your account...";
+  }else{
+   console.log("No pending Google redirect.");
+  }
+
+ }catch(error){
+  console.error("Google redirect result error:",error);
+
+  $("userInfo").textContent=
+   "Login error: "+error.code+" - "+error.message;
+
+  $("googleBtn").style.display="block";
+  $("googleBtn").disabled=false;
+  $("googleBtn").textContent="Continue with Google";
+ }
+}
+
+initializeLogin();
 </script>
+
 </body>
 </html>
